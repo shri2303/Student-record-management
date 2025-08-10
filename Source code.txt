@@ -1,0 +1,3398 @@
+       import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+public class First {
+  JFrame f; 
+  JLabel l1;
+  JButton b1, b2;
+
+
+
+
+  First() {
+    f = new JFrame();
+    ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Front1.jpg");
+    ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\college.jpg");
+    ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\exit.jpeg");
+    f.setLayout(new BorderLayout());
+    // Create a panel to hold the image label
+    JPanel p = new JPanel(null);
+    //p.setLayout(null);
+    int newWidth=1500;
+    int newHeight=900;
+    int lw=240;
+    int lh=190;   
+    l1= new JLabel(new ImageIcon(i1.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT)));
+    p.add(l1);
+    l1.setBounds(0, 0, newWidth, newHeight);
+    b1=new JButton(new ImageIcon(i2.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+    b2=new JButton(new ImageIcon(i3.getImage().getScaledInstance(lw,lh, Image.SCALE_DEFAULT)));
+// No scaling needed with layout
+ 
+manager
+    b1.setBounds(100, newHeight - lh - 150, lw, lh);
+        b2.setBounds(1200, newHeight - lh - 150, lw, lh);
+    p.add(b1);
+    p.add(b2);
+    ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\exit.jpeg");
+    f.setLayout(new BorderLayout());
+    // Create a panel to hold the image label
+    JPanel p = new JPanel(null);
+    //p.setLayout(null);
+    int newWidth=1500;
+    int newHeight=900;
+    int lw=240;
+    int lh=190;   
+    l1= new JLabel(new ImageIcon(i1.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT)));
+    p.add(l1);
+    l1.setBounds(0, 0, newWidth, newHeight);
+    b1=new JButton(new ImageIcon(i2.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+    b2=new JButton(new ImageIcon(i3.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+// No scaling needed with layout manager
+    b1.setBounds(100, newHeight - lh - 150, lw, lh);
+        b2.setBounds(1200, newHeight - lh - 150, lw, lh);
+    p.add(b1);
+    p.add(b2);
+    f.add(p);
+    f.setSize(1500, 900);
+    //f.setUndecorated(true); // Optional, depending on your preference
+
+    f.setVisible(true);
+    f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    b1.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        new Login(f).setVisible(true);
+    f.add(p);
+    f.setSize(1500, 900);
+    //f.setUndecorated(true); // Optional, depending on your preference
+
+    f.setVisible(true);
+    f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    b1.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        new Login(f).setVisible(true);
+    }
+});
+    b2.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+       f.dispose(); 
+      }
+    });
+  }
+  public static void main(String[] args) {
+    new First();
+  }  
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+//import login.Admin.AdminForm.AdminForm;
+import javax.swing.*;
+import java.awt.*;
+
+public class Login {
+    JFrame f;
+    JLabel l2,l5,l6;
+    JButton  l1, l3, l4;
+    private final JFrame f1;
+
+    Login(JFrame f1) {
+        this.f1=f;
+        f = new JFrame("LOGIN");
+       // f.setBackground(Color.MAGENTA);
+      // f.setLocationRelativeTo(null);
+        ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\1.jpeg");
+        ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Admin.jpeg");
+        ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\faculty.jpeg");
+        ImageIcon i4 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\studentpic.jpeg");
+        ImageIcon i5 = new ImageIcon("C:\\Users\\priya\\OneDrive\\Pictures\\Welcome.jpeg");
+               
+        //JPanel f=new JPanel();
+        int newWidth = 700;
+        int newHeight = 300;
+        int lw=240;
+        int lh=150;
+        //l2 = new JLabel(i1);
+        //l2 = new JLabel(i1);
+         l2 = new JLabel(new ImageIcon(i1.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT)));
+//ImageIcon i1 = new ImageIcon(i1.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT));
+        l1 = new JButton(new ImageIcon(i2.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        l3 = new JButton(new ImageIcon(i3.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        l4 = new JButton(new ImageIcon(i4.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+
+        //l3 = new JButton(i3);
+        l6 = new JLabel("WELCOME");
+        l5 = new JLabel("LOGIN AS");
+        //int frameWidth = f.getWidth();
+        l6.setFont(new Font( "sherif",Font.BOLD, 30));
+        l6.setBounds(400,30,300,30);
+        l2.setBounds(150, 80, newWidth, newHeight);
+
+        //l2.setBounds(50, 50, 300, 100);
+        //l2.setBounds(250,80,700,300);
+        l1.setBounds(10, 520, lw,lh);
+        l3.setBounds(350, 520, lw,lh);
+        l4.setBounds(660, 520, lw, lh);
+        //l5.setBounds(500, 400, 800, 130);
+        //l5.setBounds(500, 400, 400, 130);
+        l5.setBackground(Color.red);
+        Font labelFont = l5.getFont();
+        l5.setFont(new Font(labelFont.getName(), Font.BOLD, 30));  // Adjust the size as needed
+        l5.setBounds(400, 400, 450, 130);
+        f.add(l1);
+        f.add(l2);
+        f.add(l3);
+        f.add(l4);
+        f.add(l5);
+        f.add(l6);
+        //f.setBackground(Color.CYAN);
+         Color customColor = new Color(0, 102, 102);
+        f.getContentPane().setBackground(customColor);
+        f.setSize(1000, 750);
+        f.setLayout(null);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+        l1.addActionListener(new ActionListener()
+        {
+         public void actionPerformed(ActionEvent e)
+         {
+           
+             f.setVisible(false);
+             new Admin(f).setVisible(true);
+            // f.setVisible(false);
+    }
+        });
+        l3.addActionListener(new ActionListener()
+        {
+         public void actionPerformed(ActionEvent e)
+         {
+           
+             f.setVisible(false);
+             new StudentLogin(f).setVisible(true);
+            // f.setVisible(false);
+    }
+        });
+        l4.addActionListener(new ActionListener()
+        {
+         public void actionPerformed(ActionEvent e)
+         {
+             f.setVisible(false);
+             new StudentLogin(f).setVisible(true);
+            // f.setVisible(false);
+    }
+        });
+    }
+
+    void setVisible(boolean b) {
+    f.setVisible(b);
+}
+
+ 
+}
+       
+}
+//package login;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class Admin extends JFrame{
+    private JFrame f, f1;
+    private JLabel backgroundLabel;
+
+    Admin(JFrame f1) {
+        this.f1 = f1;
+        f = new JFrame();
+        f.setTitle("Admin PAGE");
+
+        ImageIcon i6 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\add.jpeg");
+        ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Addstu.jpeg");
+        ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\addfa.jpeg");
+        ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\health.jpeg");
+        ImageIcon i4 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\disciplinary.jpeg");
+        ImageIcon i5 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\update.jpeg");
+       
+        ImageIcon i7 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Screenshot 2023-12-18 152543.png");
+        backgroundLabel = new JLabel();        
+        //f.setContentPane(backgroundLabel);
+
+        int w = 280;
+        int h = 500;
+        int lw = 150;
+        int lh = 100;
+        int uw = 280;
+        int uh = 50;
+        int s=8;
+        int s1=650;
+        JLabel ad = new JLabel("ADMIN PAGE");
+        ad.setBounds(110, 20, 200, 100);
+        ad.setFont(new Font("Sherif", Font.BOLD, 22));
+        backgroundLabel = new JLabel(new ImageIcon(i7.getImage().getScaledInstance(s, s1, Image.SCALE_DEFAULT)));
+
+        JLabel l = new JLabel(new ImageIcon(i6.getImage().getScaledInstance(w, h, Image.SCALE_DEFAULT)));
+        JButton addStudent = new JButton(new ImageIcon(i1.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        JLabel l1 = new JLabel("ADD STUDENT");
+        JLabel l2 = new JLabel("ADD HEALTH RECORD");
+        JLabel l3 = new JLabel("ADD FACULTY");
+        JLabel l4 = new JLabel("ADD DISCIPLINARY ACTION");
+        JLabel l7 = new JLabel(new ImageIcon(i5.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+
+        JButton health = new JButton(new ImageIcon(i3.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        JButton addFaculty = new JButton(new ImageIcon(i2.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        JButton adddisplinary = new JButton(new ImageIcon(i4.getImage().getScaledInstance(lw, lh, Image.SCALE_DEFAULT)));
+        JButton updatestu = new JButton("STUDENT");
+        JButton updatefa = new JButton("FACULTY");
+        JButton back = new JButton("Back");
+        
+        JButton viewstu = new JButton("View Student ");
+        viewstu.setBounds(800,300,200,50);   
+        f.add(viewstu);
+        
+        JButton viewfa = new JButton("View Faculty");
+        viewfa.setBounds(800,400,200,50);
+        f.add(viewfa);
+        viewstu.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                new AdminStu(f);
+            }
+        });
+        
+        viewfa.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                new AdminFac(f);
+            }
+        });
+        
+        
+
+        addStudent.setBounds(400, 100, lw, lh);
+
+        health.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+               f.setVisible(false);
+                new HealthRecord(f).setVisible(true);
+            }
+        });
+
+        adddisplinary.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                new DisciplinaryAction(f).setVisible(true);
+            }
+        });
+
+        addFaculty.setBounds(400, 210, lw, lh);
+
+        addStudent.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                new StudentRegister(f).setVisible(true);
+            }
+        });
+
+        back.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                f1.setVisible(true);
+            }
+        });
+        f.add(backgroundLabel);
+        f.add(addStudent);
+        f.add(addFaculty);
+        adddisplinary.setBounds(400, 320, lw, lh);
+        f.add(adddisplinary);
+        l.setBounds(30, 155, w, h);
+        l.setFont(new Font("Sherif", Font.BOLD, 30));
+        f.add(l);
+        health.setBounds(400, 430, lw, lh);
+        l7.setBounds(410, 540, uw, uh);
+        backgroundLabel.setBounds(330,80,s,s1);
+        updatestu.setBounds(400, 610, 120, 50);
+        updatefa.setBounds(560, 610, 120, 50);
+        back.setBounds(460, 680, 140, 50);
+        Color c=new Color(216,191,216);
+        f.add(health);
+        f.add(updatestu);
+        f.add(l7);
+        f.add(updatefa);
+        f.add(ad);
+        f.add(back);
+        Container contentPane = f.getContentPane();
+     contentPane.setBackground(c);
+        //f.setBackground(c);
+        f.setSize(1000, 1000);
+        f.setLayout(null);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+}
+
+  import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+/*
+class LinePanel extends JPanel {
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draw a line after the label l
+        int lineStartX = 30 + 320;
+         int lineStartY = 135 - 100;
+        //int lineStartY = 175;
+        int lineEndX = lineStartX;
+        int lineEndY = lineStartY + 720;
+        g.drawLine(lineStartX, lineStartY, lineEndX, lineEndY);
+        setBounds(0, 0, getParent().getWidth(), getParent().getHeight());
+    }
+}
+*/
+/*
+class LinePanel extends JPanel {
+    private int lineStartX;
+    private int lineStartY;
+    private int lineEndX;
+    private int lineEndY;
+ 
+    public LinePanel() {
+        // Initialize line coordinates
+        updateLineCoordinates();
+
+        // Add component listener to handle resizing
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                updateLineCoordinates();
+                repaint();
+            }
+        });
+    }
+
+    private void updateLineCoordinates() {
+        // Update line coordinates based on the size of the panel
+        int lineStartX = 30 + 320;
+         int lineStartY = 135 - 100;
+        //int lineStartY = 175;
+        int lineEndX = lineStartX;
+        int lineEndY = lineStartY + 720;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draw a line after the label l
+        g.drawLine(lineStartX, lineStartY, lineEndX, lineEndY);
+    }
+}
+*/
+public class Facultyform{
+    private JFrame f,f1;
+  // private LinePanel linePanel;
+  Facultyform(JFrame f1) {
+      this.f1=f1;
+    f = new JFrame();
+   // Color c=new Color(0,102,102);
+    //f.setBackground(c);
+    //f.setLocationRelativeTo(null);
+    f.setTitle("FACULTY PAGE");
+    ImageIcon i6=new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\fa.jpeg");
+    ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\attendance.jpeg");
+        ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\mark.jpeg");
+        //ImageIcon i3 = new ImageIcon("C:\\Users\\priya\\OneDrive\\Pictures\\comp.jpeg");
+        ImageIcon i4 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Desktop\\extra.jpeg");
+        ImageIcon i5 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Screenshot 2023-12-18 043010.png");
+    JLabel l;
+    ImageIcon i7 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Screenshot 2023-12-18 043010.png");
+    int s=8;
+        int s1=550;
+    JLabel backgroundLabel = new JLabel(new ImageIcon(i7.getImage().getScaledInstance(s, s1, Image.SCALE_DEFAULT)));
+    backgroundLabel.setBounds(330,70,s,s1);
+    //linePanel = new LinePanel();
+       // linePanel.setBounds(0, 0, f.getWidth(), f.getHeight());
+      //  f.add(linePanel);
+    JButton addStudent;
+    int w=250;
+    int h=250;
+    int lw=150;
+    int lh=100;
+    int uw=280;
+    int uh=50;
+    JLabel ad=new JLabel("FACULTY PAGE");
+    ad.setBounds(110,20,200,100);
+    ad.setFont(new Font("Sherif",Font.BOLD,22));
+    l = new JLabel(new ImageIcon(i6.getImage().getScaledInstance(w,h, Image.SCALE_DEFAULT)));
+    addStudent= new JButton(new ImageIcon(i1.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    JLabel l1=new JLabel("UPDATE ATTENDANCE");
+    JLabel l2=new JLabel("UPDATE MARK");
+    //JLabel l3=new JLabel("VIEW STUDENT");
+    //JLabel l4=new JLabel ("VIEW MARK");
+   // JLabel l7=new JLabel(new ImageIcon(i5.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    //JButton l5=new JLabel("UPDATE STUDENT");
+    //JButton  l6=new JLabel("UPDATE FACULTY");
+    
+    //JButton health = new JButton(new ImageIcon(i3.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    
+    JButton addFaculty= new JButton(new ImageIcon(i2.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    JButton adddisplinary= new JButton(new ImageIcon(i4.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    JButton addextra= new JButton(new ImageIcon(i4.getImage().getScaledInstance(lw,lh,Image.SCALE_DEFAULT)));
+    JButton updatestu= new JButton("VIEW STUDENT");
+  //  updatestu.addActionListener(new ActionListener(){
+    //    public static void main(String[] args)
+      //  {
+            
+        //}
+    //});
+    JButton updatefa= new JButton("VIEW MARK");
+    JButton back=new JButton("Back");
+    addStudent.setBounds(380, 100, lw, lh);
+    /*
+    health.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+          f.setVisible(false);
+        new HealthRecordForm(f).setVisible(true);
+        //f.dispose();
+      }
+    });
+
+    adddisplinary.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+          f.setVisible(false);
+       new DisciplinaryAction(f).setVisible(true);  
+      }
+    });
+   */
+    addFaculty.setBounds(380, 210, lw, lh);
+    addextra.setBounds(380,340,lw,lh);
+    addStudent.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+          f.setVisible(false);
+       new Attendance(f).setVisible(true);  
+      }
+    });
+    addFaculty.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+          f.setVisible(false);
+       new MarkEntry(f).setVisible(true);  
+      }
+    });
+    addextra.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+          f.setVisible(false);
+       new Extracurricular(f).setVisible(true);  
+      }
+    });
+    back.addActionListener(new ActionListener(){
+      @Override
+      public void actionPerformed(ActionEvent e) {
+       f.setVisible(false);
+       f1.setVisible(true);
+       
+      }
+    });
+    
+     f.add(addStudent);
+     f.add(addextra);
+    f.add(addFaculty);
+    adddisplinary.setBounds(380, 390, lw, lh);
+    //f.add(adddisplinary);
+    l.setBounds(30,155,w,h);
+    l.setFont(new Font("Sherif",Font.BOLD,30));
+    f.add(l);
+    //health.setBounds(380, 430, lw, lh);
+   // l7.setBounds(390,540,uw,uh);
+    updatestu.setBounds(380,500,120,50);
+    updatefa.setBounds(560,500,120,50);
+    back.setBounds(460,580,140,50);
+    //f.add(health);
+    f.add(updatestu);
+   // f.add(l7);
+    f.add(updatefa);
+    f.add(ad);
+    f.add(back);
+    f.add(backgroundLabel);
+    f.setSize(800, 750);
+    //Color c=new Color(0,102,102);
+    //LinePanel linePanel = new LinePanel();
+      //  linePanel.setBounds(0, 0, f.getWidth(), f.getHeight());
+        //f.add(linePanel);
+        add();}
+        void add(){
+            Color c=new Color(216,191,216);
+     Container contentPane = f.getContentPane();
+     contentPane.setBackground(c);
+    f.setLayout(null);
+    f.setVisible(true);
+    //f.setBackground(c);
+    f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    //updateLinePanel();  
+  
+  }
+
+        
+  void setVisible(boolean b) {
+    f.setVisible(b);
+}
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+public class StudentLogin extends JFrame {
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+  //  private JComboBox<String> userTypeComboBox;
+   // JFrame f=new JFrame();
+    public StudentLogin(JFrame f) {
+      //  JFrame f=new JFrame();
+        setSize(2000,2000);
+        getContentPane().setBackground(Color.WHITE);
+        JPanel p = new JPanel();
+        ImageIcon icon = new ImageIcon("C:\\Users\\Abinayashrinithi\\Pictures\\Screenshots\\Screenshot 2023-12-14 205824.png");
+        JLabel imageLabel = new JLabel(icon);
+        p.add(imageLabel);
+        add(p);
+        p.setBounds(50,50,670,690);
+       // setSize(300, 300);
+        setTitle("LOGIN PAGE");
+        //setBackground(Color.CYAN);
+        setLayout(new FlowLayout());
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        JLabel usernameLabel = new JLabel("Username:");
+        JLabel passwordLabel = new JLabel("Password:");
+        //JLabel l=new JLabel("Login as");
+        //String[] userTypes = {"Student", "Faculty"};
+        //userTypeComboBox = new JComboBox<>(userTypes);
+        //userTypeComboBox.setBounds(1200,400,150,30);
+        //l.setBounds(950,400,150,50);
+        usernameField = new JTextField(20);
+        passwordField = new JPasswordField(20);
+        JButton loginButton = new JButton("Login");
+        JButton back = new JButton("Back");
+        passwordLabel.setBounds(950,500,150,50);
+        usernameLabel.setBounds(950,450,150,50);
+        setLayout(null);
+        usernameField.setBounds(1200,450,150,30);
+        passwordField.setBounds(1200,500,150,30);
+        loginButton.setBounds(1100,600,150,50);
+        back.setBounds(1300,600,150,50);
+        //signupButton.setBounds(320,250,150,50);
+        add(usernameLabel);
+        add(usernameField);
+        add(passwordLabel);
+        add(passwordField);
+        add(new JLabel()); 
+        add(loginButton);
+        add(back);
+        
+        back.addActionListener(new ActionListener()
+        {
+            public void actionPerformed(ActionEvent e)
+            {
+                dispose();
+            }
+        });
+        loginButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String username = usernameField.getText();
+                char[] passwordChars = passwordField.getPassword();
+                String password = new String(passwordChars);        
+                if (validateStudentLogin(username, password)) {
+                    JOptionPane.showMessageDialog(StudentLogin.this, " Student Login successfull");
+                    new StudentView(f).setVisible(true);
+                    
+                } else if(validateFacultyLogin(username,password)){
+                    JOptionPane.showMessageDialog(StudentLogin.this, " Faculty Login successfull");
+                    new Facultyform(f);
+                }
+                else
+                {
+                   JOptionPane.showMessageDialog(StudentLogin.this, "Invalid username or password", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+                usernameField.setText("");
+                passwordField.setText("");
+                 
+            }
+        });
+    }
+    public String getTextField1Value() {
+        return usernameField.getText();
+    }
+    private boolean validateStudentLogin(String username, String password) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentrecord", "root", "23abi@2004#");
+            String query = "SELECT * FROM personalinfo WHERE ADMIN = ? AND PASSWORD = ?";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setString(1, username);
+                preparedStatement.setString(2, password);
+                ResultSet resultSet = preparedStatement.executeQuery();
+                return resultSet.next();
+            }
+        } catch (ClassNotFoundException | SQLException ex) {
+            ex.printStackTrace();
+        }
+        return false;
+    }
+    private boolean validateFacultyLogin(String username, String password) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/facultyrecord", "root", "23abi@2004#");
+            String query = "SELECT * FROM facultyinfo WHERE Facultyadmin = ? AND Password = ?";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setString(1, username);
+                preparedStatement.setString(2, password);
+                ResultSet resultSet = preparedStatement.executeQuery();
+                return resultSet.next();
+            }
+        } catch (ClassNotFoundException | SQLException ex) {
+            ex.printStackTrace();
+        }
+        return false;
+    }
+    
+        }
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class StudentRegister extends JFrame {
+    JLabel message;
+    JLabel nameLabel, admissionNoLabel, dobLabel, genderLabel,yearLabel;
+    JTextField nameField, admissionNoField, dobField;
+    JRadioButton genderMale, genderFemale;
+    ButtonGroup genderGroup;
+    JLabel mailIdLabel, mobileNoLabel;
+    JTextField mailIdField, mobileNoField;
+    JLabel semesterLabel;
+    JComboBox<Integer> semesterList;
+    JLabel programLabel;
+    JComboBox<String> programList;
+    JLabel branchLabel;
+    JComboBox<String> branchList;
+    JComboBox<String> yearList;
+    JButton registerButton,back;
+    Container container;
+    private final JFrame f = null;
+    Color c;
+    public StudentRegister(JFrame f) {
+        //this.f=f;
+               
+        message = new JLabel("Registration Form");
+        message.setFont(new Font("Courier", Font.BOLD, 20));
+        nameLabel = new JLabel("Name");
+        nameField = new JTextField();
+        admissionNoLabel = new JLabel("Admission No");
+        admissionNoField = new JTextField();
+        dobLabel = new JLabel("DOB");
+        dobField = new JTextField();
+        genderLabel = new JLabel("Gender");
+        genderMale = new JRadioButton("Male", true);
+        genderFemale = new JRadioButton("Female");
+        genderGroup = new ButtonGroup();
+        genderGroup.add(genderMale);
+        genderGroup.add(genderFemale);
+        mailIdLabel = new JLabel("Mail Id");
+        mailIdField = new JTextField();
+        mobileNoLabel = new JLabel("Mobile No");
+        mobileNoField = new JTextField();
+        semesterLabel = new JLabel("Semester");
+        semesterList = new JComboBox<>();
+        programLabel = new JLabel("Courses");
+        programList = new JComboBox<>();
+        programList.addItem("ME/MTech");
+        programList.addItem("BE/BTech");
+        programList.addItem("MCA");
+        branchLabel = new JLabel("Branch");
+        branchList = new JComboBox<>();
+        yearLabel=new JLabel("Section");
+        branchList.addItem("Computer Science and Engineering");
+        branchList.addItem("Electronics and Telecommunications");
+        branchList.addItem("Information Technology");
+        branchList.addItem("Electrical Engineering");
+        branchList.addItem("Electrical and Electronics Engineering");
+        branchList.addItem("Civil Engineering");
+
+        yearList = new JComboBox<>();
+        yearList.addItem("A");
+        yearList.addItem("B");
+        yearList.addItem("C");
+        /*for (int i = 1; i <= 8; i++) {
+            yearList.addItem(i);
+        }
+*/
+        registerButton = new JButton("ADD");
+        back=new JButton("BACK");
+        container = getContentPane();
+        container.setLayout(null);
+
+        setTitle("Student Form");
+        setBounds(500, 100, 1200, 800);
+        //setVisible(true);
+        setLocationRelativeTo(null);
+        Color c=new Color(216,191,216);
+      //f.setBackground(c);
+        Container contentPane = getContentPane();
+     contentPane.setBackground(c);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+         //c=new Color(0,102,102);
+        //setBackground(c);
+        message.setBounds(50, 10, 600, 30);
+        nameLabel.setBounds(50, 60, 100, 30);
+        nameField.setBounds(130, 60, 200, 30);
+        admissionNoLabel.setBounds(350, 60, 100, 30);
+        admissionNoField.setBounds(470, 60, 200, 30);
+        dobLabel.setBounds(50, 110, 100, 30);
+        dobField.setBounds(130, 110, 200, 30);
+        genderLabel.setBounds(50, 160, 100, 30);
+        genderMale.setBounds(130, 160, 100, 30);
+        genderFemale.setBounds(240, 160, 100, 30);
+        mailIdLabel.setBounds(50, 210, 100, 30);
+        mailIdField.setBounds(130, 210, 200, 30);
+        mobileNoLabel.setBounds(50, 260, 100, 30);
+        mobileNoField.setBounds(130, 260, 200, 30);
+        programLabel.setBounds(50, 310, 100, 30);
+        programList.setBounds(130, 310, 200, 30);
+        semesterLabel.setBounds(50, 360, 100, 30);
+        semesterList.setBounds(130, 360, 200, 30);
+        branchLabel.setBounds(50, 410, 100, 30);
+        branchList.setBounds(130, 410, 200, 30);
+        yearLabel.setBounds(50,460,200,30);
+        yearList.setBounds(130, 460, 200, 30);
+        registerButton.setBounds(130, 500, 100, 30);
+        back.setBounds(350,500,100,30);
+
+        container.add(message);
+        container.add(nameLabel);
+        container.add(nameField);
+        container.add(admissionNoLabel);
+        container.add(admissionNoField);
+        container.add(dobLabel);
+        container.add(dobField);
+        container.add(genderLabel);
+        container.add(genderMale);
+        container.add(genderFemale);
+        container.add(mailIdLabel);
+        container.add(mailIdField);
+        container.add(mobileNoLabel);
+        container.add(mobileNoField);
+        container.add(semesterLabel);
+        container.add(semesterList);
+        container.add(programLabel);
+        container.add(programList);
+        container.add(branchLabel);
+        container.add(branchList);
+        container.add(yearLabel);
+        container.add(yearList);
+        container.add(registerButton);
+        container.add(back);
+
+        programList.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                updateSemesterList();
+            }
+        });
+        back.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+                f.setVisible(true);
+            }
+        });
+        registerButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String name = nameField.getText();
+                String admissionNo = admissionNoField.getText();
+                String dob = dobField.getText();
+                String gender = genderMale.isSelected() ? "Male" : "Female";
+                String mailId = mailIdField.getText();
+                String mobileNo = mobileNoField.getText();
+                int semester = (int) semesterList.getSelectedItem();
+                String program = programList.getSelectedItem().toString();
+                String branch = branchList.getSelectedItem().toString();
+
+                if (validateForm(name, admissionNo, dob, gender, mailId, mobileNo, program, branch)) {
+                    insertDataIntoDatabase(name, admissionNo, dob, gender, mailId, mobileNo, semester, program, branch);
+                }
+            }
+        });
+    }
+
+    private void updateSemesterList() {
+        String selectedProgram = programList.getSelectedItem().toString();
+        semesterList.removeAllItems();
+
+        if (selectedProgram.equals("ME/MTech") || selectedProgram.equals("MCA")) {
+            for (int i = 1; i <= 2; i++) {
+                semesterList.addItem(i);
+            }
+        } else if (selectedProgram.equals("BE/BTech")) {
+            for (int i = 1; i <= 8; i++) {
+                semesterList.addItem(i);
+            }
+        }
+    }
+
+    private boolean validateForm(String name, String admissionNo, String dob, String gender, String mailId,
+            String mobileNo, String program, String branch) {
+        if (name.isEmpty() || admissionNo.isEmpty() || dob.isEmpty() || gender.isEmpty() || mailId.isEmpty()
+                || mobileNo.isEmpty() || program.isEmpty() || branch.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please Fill all the Fields");
+        } else if (mobileNo.length() != 10) {
+            JOptionPane.showMessageDialog(this, "Please Enter a valid Mobile No");
+        } else {
+            return true;
+        }
+        return false;
+    }
+
+    private void insertDataIntoDatabase(String name, String admissionNo, String dob, String gender, String mailId,
+            String mobileNo, int semester, String program, String branch) {
+        try {
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/", "root",
+                    "priyaesa");
+
+            String query = "INSERT INTO student_table ( admissionNo,name, dob, gender, mailId, mobileNo, program, semester,branch) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setString(2, name);
+                preparedStatement.setString(1, admissionNo);
+                preparedStatement.setString(3, dob);
+                preparedStatement.setString(4, gender);
+                preparedStatement.setString(5, mailId);
+                preparedStatement.setString(6, mobileNo);
+                preparedStatement.setInt(8, semester);
+                preparedStatement.setString(7, program);
+                preparedStatement.setString(9, branch);
+
+                preparedStatement.executeUpdate();
+                JOptionPane.showMessageDialog(this, "Student added successfully");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error adding student to the database");
+        }
+    }
+
+   
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class DisciplinaryAction extends JFrame {
+
+    private JLabel adnoLabel, actionLabel, fineLabel, studyYearLabel, departmentLabel, sectionLabel, courseLabel;
+    private JTextField adnoField, actionField, fineAmountField;
+    private JComboBox<String> studyYearComboBox, departmentComboBox, sectionComboBox, courseComboBox;
+    private JButton submitButton, cancelButton;
+    private final JFrame f;
+
+    public DisciplinaryAction(JFrame f) {
+        this.f = f;
+        setTitle("Disciplinary Action Form");
+        setSize(600, 500); // Increased width for better layout
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        setLocationRelativeTo(null);
+        JPanel panel = new JPanel();
+        Color c = new Color(176, 196, 222);
+        panel.setBackground(c);
+        panel.setLayout(null);
+
+        Font defaultFont = UIManager.getDefaults().getFont("Label.font");
+        Font largerFont = defaultFont.deriveFont(defaultFont.getSize() + 4.0f);
+
+        adnoLabel = new JLabel("Admission NO:");
+        adnoLabel.setFont(largerFont);
+        adnoLabel.setBounds(50, 30, 150, 30);
+        panel.add(adnoLabel);
+
+        adnoField = new JTextField();
+        adnoField.setBounds(200, 30, 200, 30);
+        panel.add(adnoField);
+
+        courseLabel = new JLabel("Course:");
+        courseLabel.setFont(largerFont);
+        courseLabel.setBounds(50, 70, 150, 30);
+        panel.add(courseLabel);
+        String[] courses = {"BE", "ME"};
+        courseComboBox = new JComboBox<>(courses);
+        courseComboBox.setBounds(200, 70, 200, 30);
+        panel.add(courseComboBox);
+
+        studyYearLabel = new JLabel("Study Year:");
+        studyYearLabel.setFont(largerFont);
+        studyYearLabel.setBounds(50, 110, 150, 30);
+        panel.add(studyYearLabel);
+        String[] studyYearsMCA_ME = {"First Year", "Second Year"};
+        String[] studyYearsBE = {"First Year", "Second Year", "Third Year", "Fourth Year"};
+        studyYearComboBox = new JComboBox<>(studyYearsMCA_ME);
+        studyYearComboBox.setBounds(200, 110, 200, 30);
+        panel.add(studyYearComboBox);
+
+        departmentLabel = new JLabel("Department:");
+        departmentLabel.setFont(largerFont);
+        departmentLabel.setBounds(50, 150, 150, 30);
+        panel.add(departmentLabel);
+        String[] departments = {"Computer Science", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering"};
+        departmentComboBox = new JComboBox<>(departments);
+        departmentComboBox.setBounds(200, 150, 200, 30);
+        panel.add(departmentComboBox);
+
+        sectionLabel = new JLabel("Section:");
+        sectionLabel.setFont(largerFont);
+        sectionLabel.setBounds(50, 190, 150, 30);
+        panel.add(sectionLabel);
+        String[] sections = {"A", "B", "C"};
+        sectionComboBox = new JComboBox<>(sections);
+        sectionComboBox.setBounds(200, 190, 200, 30);
+        panel.add(sectionComboBox);
+
+        actionLabel = new JLabel("Disciplinary Action:");
+        actionLabel.setFont(largerFont);
+        actionLabel.setBounds(50, 230, 150, 30);
+        panel.add(actionLabel);
+
+        actionField = new JTextField();
+        actionField.setBounds(200, 230, 200, 30);
+        panel.add(actionField);
+
+        fineLabel = new JLabel("Fine Amount:");
+        fineLabel.setFont(largerFont);
+        fineLabel.setBounds(50, 270, 150, 30);
+        panel.add(fineLabel);
+
+        fineAmountField = new JTextField();
+        fineAmountField.setBounds(200, 270, 200, 30);
+        panel.add(fineAmountField);
+
+        submitButton = new JButton("Back");
+        submitButton.setFont(largerFont);
+        submitButton.setBounds(120, 310, 120, 30);
+        panel.add(submitButton);
+
+        cancelButton = new JButton("Cancel");
+        cancelButton.setFont(largerFont);
+        cancelButton.setBounds(260, 310, 120, 30);
+        panel.add(cancelButton);
+
+        add(panel);
+
+        submitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                handleSubmit();
+            }
+        });
+
+        cancelButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                clearFields();
+                setVisible(false);
+                f.setVisible(true);
+            }
+        });
+
+        courseComboBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                updateYearList();
+            }
+        });
+    }
+
+    private void updateYearList() {
+        String selectedCourse = (String) courseComboBox.getSelectedItem();
+
+        if ( "ME".equals(selectedCourse)) {
+            studyYearComboBox.setModel(new DefaultComboBoxModel<>(new String[]{"First Year", "Second Year"}));
+        } else {
+            studyYearComboBox.setModel(new DefaultComboBoxModel<>(new String[]{"First Year", "Second Year", "Third Year", "Fourth Year"}));
+        }
+    }
+
+    private void handleSubmit() {
+        String adno = adnoField.getText();
+        String studyYear = (String) studyYearComboBox.getSelectedItem();
+        String department = (String) departmentComboBox.getSelectedItem();
+        String section = (String) sectionComboBox.getSelectedItem();
+        String disciplinaryAction = actionField.getText();
+
+        if (!isValidRoll(adno)) {
+            JOptionPane.showMessageDialog(null, "Invalid Roll No");
+            return;
+        }
+
+        if (adno.isEmpty() || disciplinaryAction.isEmpty() || fineAmountField.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            double fineAmount = Double.parseDouble(fineAmountField.getText());
+            double totalFine = calculateFine(disciplinaryAction, fineAmount);
+            JOptionPane.showMessageDialog(this, "Disciplinary action recorded for " + adno +
+                    "\nStudy Year: " + studyYear + "\nDepartment: " + department + "\nSection: " + section +
+                    "\nAction: " + disciplinaryAction + "\nFine Amount: $" + totalFine, "Success", JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Invalid fine amount. Please enter a valid number.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private boolean isValidRoll(String adno) {
+        try {
+            int roll = Integer.parseInt(adno);
+            return true;
+        } catch (NumberFormatException ne) {
+            return false;
+        }
+    }
+
+    private void clearFields() {
+        adnoField.setText("");
+        fineAmountField.setText("");
+        actionField.setText("");
+        studyYearComboBox.setSelectedIndex(0);
+        departmentComboBox.setSelectedIndex(0);
+        sectionComboBox.setSelectedIndex(0);
+    }
+
+    private double calculateFine(String action, double fineAmount) {
+        return fineAmount * 1.10; // Assuming a 10% fine
+    }
+}
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.*;
+
+class Fees extends JFrame implements ActionListener {
+
+    JTextField studentIDField,amountField,paymentIDField,accountNumberField;
+    JLabel titleLabel,studentIDLabel,amountLabel,paymentModeLabel, paymentIDLabel,yearLabel,sectionLabel,departmentLabel,accountNumberLabel, bankLabel;
+    JComboBox<String> paymentModeComboBox,yearComboBox,sectionComboBox,departmentComboBox,bankComboBox;
+    JButton payButton,generateBillButton,cancelButton;
+    JTextArea billTextArea;
+    private JSpinner feesSpinner;
+    private JFrame f;
+
+    Fees(JFrame f) {
+        this.f=f;
+        setTitle("Fees Payment");
+        setSize(800, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(null);
+        setLocationRelativeTo(null);
+        titleLabel = new JLabel("FEES PAYMENT");
+        titleLabel.setBounds(300, 20, 200, 30);
+        titleLabel.setFont(new Font("Serif", Font.BOLD, 20));
+        add(titleLabel);
+        studentIDLabel = new JLabel("Student ID:");
+        studentIDLabel.setBounds(50, 70, 100, 20);
+        studentIDLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(studentIDLabel);
+        studentIDField = new JTextField();
+        studentIDField.setBounds(150, 70, 150, 20);
+        add(studentIDField);
+        paymentIDLabel = new JLabel("Payment ID:");
+        paymentIDLabel.setBounds(50, 100, 100, 20);
+        paymentIDLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(paymentIDLabel);
+        paymentIDField = new JTextField();
+        paymentIDField.setBounds(150, 100, 150, 20);
+        add(paymentIDField);
+        amountLabel = new JLabel("Amount:");
+        amountLabel.setBounds(350, 70, 100, 20);
+        amountLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(amountLabel);
+        feesSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 200000, 500));
+        feesSpinner.setBounds(450, 70, 150, 20);
+        add(feesSpinner);
+        paymentModeLabel = new JLabel("Payment Mode:");
+        paymentModeLabel.setBounds(350, 100, 100, 20);
+        paymentModeLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(paymentModeLabel);
+        String paymentModes[] = {"UPI","Credit Card","Debit Card"};
+        paymentModeComboBox = new JComboBox<>(paymentModes);
+        paymentModeComboBox.setBounds(450, 100, 150, 20);
+        add(paymentModeComboBox);
+        yearLabel = new JLabel("Year:");
+        yearLabel.setBounds(50, 130, 100, 20);
+        yearLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(yearLabel);
+        String years[] = {"First Year","Second Year","Third Year","Fourth Year"};
+        yearComboBox = new JComboBox<>(years);
+        yearComboBox.setBounds(150, 130, 150, 20);
+        add(yearComboBox);
+        departmentLabel = new JLabel("Department:");
+        departmentLabel.setBounds(350, 130, 100, 20);
+        departmentLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(departmentLabel);
+        String departments[] = {"Computer Science", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering"};
+        departmentComboBox = new JComboBox<>(departments);
+        departmentComboBox.setBounds(450, 130, 150, 20);
+        add(departmentComboBox);
+        sectionLabel = new JLabel("Section:");
+        sectionLabel.setBounds(50, 160, 100, 20);
+        sectionLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(sectionLabel);
+        String sections[] = {"A", "B", "C", "D"};
+        sectionComboBox = new JComboBox<>(sections);
+        sectionComboBox.setBounds(150, 160, 150, 20);
+        add(sectionComboBox);
+        accountNumberLabel = new JLabel("Account Number:");
+        accountNumberLabel.setBounds(350, 160, 150, 20);
+        accountNumberLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(accountNumberLabel);
+        accountNumberField = new JTextField();
+        accountNumberField.setBounds(450, 160, 150, 20);
+        add(accountNumberField);
+        bankLabel = new JLabel("Select Bank:");
+        bankLabel.setBounds(50, 190, 100, 20);
+        bankLabel.setFont(new Font("Serif", Font.BOLD, 14));
+        add(bankLabel);
+        String banks[] = {"TMB","STATE BANK","HDFC","IOB"};
+        bankComboBox = new JComboBox<>(banks);
+        bankComboBox.setBounds(150, 190, 150, 20);
+        add(bankComboBox);
+        payButton = new JButton("PAY");
+        payButton.setBounds(150, 230, 100, 30);
+        payButton.addActionListener(this);
+        add(payButton);
+        generateBillButton = new JButton("GENERATE BILL");
+        generateBillButton.setBounds(300, 230, 150, 30);
+        generateBillButton.addActionListener(this);
+        add(generateBillButton);
+        billTextArea = new JTextArea();
+        billTextArea.setBounds(150, 270, 500, 150);
+        billTextArea.setFont(new Font("Serif", Font.BOLD, 14));
+        add(billTextArea);
+        cancelButton = new JButton("BACK");
+        cancelButton.setBounds(300, 430, 100, 30);
+        cancelButton.addActionListener(this);
+        add(cancelButton);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        String studentID = studentIDField.getText();
+        String paymentID = paymentIDField.getText();
+        int fees = (int) feesSpinner.getValue();
+        String bank= (String)bankComboBox.getSelectedItem();
+        String section= (String)sectionComboBox.getSelectedItem();
+        String dep= (String)departmentComboBox.getSelectedItem();
+        int minFees = ((Number) ((SpinnerNumberModel) feesSpinner.getModel()).getMinimum()).intValue();
+        if (e.getSource() == payButton) {
+            boolean isStudentIDEmpty = studentID.isEmpty();
+            if (isStudentIDEmpty || fees != minFees ||bank.isEmpty()||section.isEmpty()||dep.isEmpty() ) {
+                JOptionPane.showMessageDialog(null, "Please fill all the Fields");
+            }
+            else if (!isValidRoll(studentID)) {
+                JOptionPane.showMessageDialog(null, "Invalid Roll NO");
+            } else {
+                JOptionPane.showMessageDialog(this, "Payment processed successfully");
+                try {
+                    Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/feerecord", "root", "23abi@2004#");
+                } catch (SQLException ex) {
+                    Logger.getLogger(DisplinaryAction.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                 java.sql.Connection connection = null;
+            String sql = "INSERT INTO feesrecord(Student ID,Year,Section,Bank,Amount paid,Department) VALUES (?,?,?,?,?,?)";
+                try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                    preparedStatement.setString(1,studentIDField.getText());
+                     preparedStatement.setString(2, (String) yearComboBox.getSelectedItem());
+                      preparedStatement.setString(3, (String) sectionComboBox.getSelectedItem());
+                      preparedStatement.setString(4, (String) bankComboBox.getSelectedItem());
+                      preparedStatement.setString(5, (String) feesSpinner.getValue());
+                      preparedStatement.setString(6, (String) departmentComboBox.getSelectedItem());
+                      
+
+                    preparedStatement.executeUpdate();
+                }
+                 catch (SQLException ex) {
+            ex.printStackTrace();
+            System.err.println("SQL Error: " + ex.getMessage());
+        }
+                
+            }
+        } else if (e.getSource() == generateBillButton) {
+            if (paymentID.isEmpty() || fees != minFees) {
+                JOptionPane.showMessageDialog(this, "Please fill in Payment ID and Amount fields");
+            } else {
+                String paymentMode = paymentModeComboBox.getItemAt(paymentModeComboBox.getSelectedIndex());
+                String year = yearComboBox.getItemAt(yearComboBox.getSelectedIndex());
+                String department = departmentComboBox.getItemAt(departmentComboBox.getSelectedIndex());
+                String sections;
+                sections = sectionComboBox.getItemAt(sectionComboBox.getSelectedIndex());
+                String accountNumber = accountNumberField.getText();
+                String banks = bankComboBox.getItemAt(bankComboBox.getSelectedIndex());
+                String billText = "Student ID: " + studentID +
+                        "\nPayment ID: " + paymentID +
+                        "\nAmount Payable: " + fees +
+                        "\nPayment Mode: " + paymentMode +
+                        "\nYear: " + year +
+                        "\nDepartment: " + department +
+                        "\nSection: " + sections +
+                        "\nAccount Number: " + accountNumber +
+                        "\nSelected Bank: " + banks +
+                        "\n----------------------------------------" +
+                        "\nThank you" +
+                        "\n------------------------------------------";
+
+                billTextArea.setText(billText);
+            }
+        } else if (e.getSource() == cancelButton) {
+            studentIDField.setText("");
+            paymentIDField.setText("");
+            feesSpinner.setValue(0);
+            billTextArea.setText("");
+            accountNumberField.setText("");
+            setVisible(false);
+            f.setVisible(true);
+        }
+    }
+    boolean isValidRoll(String adno) {
+        try {
+            int roll = Integer.parseInt(adno);
+            return true;
+        } catch (NumberFormatException ne) {
+            return false;
+        }
+    }
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Complain extends JFrame implements ActionListener, FocusListener {
+    JLabel titleLabel = new JLabel("Student Complaint Form");
+    JLabel nameLabel = new JLabel("Name");
+    JTextField nameField = new JTextField(20);
+    JLabel adnoLabel = new JLabel("Admission No");
+    JTextField adnoField = new JTextField(10);
+    JLabel complaintLabel = new JLabel("Complaint");
+    JTextArea complaintArea = new JTextArea(8, 20);
+    JButton submitButton = new JButton("Submit");
+    JButton back=new JButton("Back");
+    private JFrame f1;
+
+    public Complain(JFrame f1) {
+        this.f1=f1;
+        setLayout(null);
+
+        // Set bounds
+        titleLabel.setBounds(50, 30, 200, 30);
+        nameLabel.setBounds(50, 70, 100, 30);
+        nameField.setBounds(150, 70, 200, 30);
+
+        adnoLabel.setBounds(50, 110, 100, 30);
+        adnoField.setBounds(150, 110, 100, 30);
+
+        complaintLabel.setBounds(50, 150, 100, 30);
+        complaintArea.setBounds(50, 190, 300, 150);
+
+        submitButton.setBounds(50, 350, 100, 30);
+        back.setBounds(50,420,100,30);
+        Color c=new Color(216,191,216);
+      //f.setBackground(c);
+        Container contentPane = getContentPane();
+     contentPane.setBackground(c);
+        add(titleLabel);
+        add(nameLabel);
+        add(nameField);
+        add(adnoLabel);
+        add(adnoField);
+        add(complaintLabel);
+        add(complaintArea);
+        add(submitButton);
+        add(back);
+        submitButton.addActionListener(this);
+        nameField.addFocusListener(this);
+        adnoField.addFocusListener(this);
+        setSize(400, 450);
+        //setVisible(true);
+
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource()==submitButton){
+        String adnofield=adnoField.getText();
+        String namefield=nameField.getText().trim();
+        nameField.setText(namefield);
+        adnoField.setText(adnofield);
+        String text=complaintArea.getText().trim();
+        complaintArea.setText(text);
+        boolean isnameField=namefield.isEmpty();
+        boolean isadnoField=adnofield.isEmpty();
+        boolean istext=text.isEmpty();
+        if (isnameField || isadnoField || istext) {
+//if(text.getLength()==0)
+            JOptionPane.showMessageDialog(null, "Please Fill all the Fields");
+        } else {
+            JOptionPane.showMessageDialog(null, "Your Complaint has been Recorded Successfully");
+        }
+        nameField.setText("");
+        adnoField.setText("");
+        complaintArea.setText("");
+       
+    }
+        else{
+            setVisible(false);
+            f1.setVisible(true);
+        }
+    }
+    public void focusGained(FocusEvent e) {
+        if (e.getSource() == nameField) {
+            nameField.setText("");
+        }
+
+        if (e.getSource() == adnoField) {
+            adnoField.setText("");
+        }
+    }
+
+    public void focusLost(FocusEvent e) {
+        if (e.getSource() == nameField) {
+            String name = nameField.getText().trim();
+            if (!isString(name)) {
+                nameField.setText("Invalid");
+            }
+        }
+
+        else if (e.getSource() == adnoField) {
+            String adno = adnoField.getText().trim();
+            if (!isValidRoll(adno)) {
+                adnoField.setText("Invalid");
+            }
+        }
+        else
+        {}
+    }
+
+    boolean isString(String input) {
+        return input.matches("[a-zA-Z]+");
+    }
+
+    boolean isValidRoll(String adno) {
+        try {
+            Integer.parseInt(adno);
+            return true;
+        } catch (NumberFormatException ne) {
+            return false;
+        }
+    }
+}
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class HealthRecord extends JFrame {
+    private JTextField adnoField, ageField, weightField, heightField;
+    private JRadioButton maleRadioButton, femaleRadioButton;
+    private ButtonGroup genderGroup;
+    private JTextArea healthIssuesArea;
+    private JComboBox<String> departmentComboBox, sectionComboBox, courseComboBox, yearComboBox;
+    private JButton back;
+    private final JFrame f;
+
+    public HealthRecord(JFrame f) {
+        this.f = f;
+        setTitle("Health Record Form");
+        setSize(600, 800);
+        Color c = new Color(0, 102, 102);
+        setBackground(c);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        Font defaultFont = UIManager.getDefaults().getFont("Label.font");
+        Font largerFont = defaultFont.deriveFont(defaultFont.getSize() + 3.0f);
+        JLabel titleLabel = new JLabel("Health Record Form");
+        titleLabel.setFont(largerFont);
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        JLabel adnoLabel = new JLabel("Admission No:");
+        adnoLabel.setFont(largerFont);
+        JLabel ageLabel = new JLabel("Age:");
+        ageLabel.setFont(largerFont);
+        JLabel genderLabel = new JLabel("Gender:");
+        genderLabel.setFont(largerFont);
+        JLabel weightLabel = new JLabel("Weight (kg):");
+        weightLabel.setFont(largerFont);
+        JLabel heightLabel = new JLabel("Height (cm):");
+        heightLabel.setFont(largerFont);
+        JLabel departmentLabel = new JLabel("Department:");
+        departmentLabel.setFont(largerFont);
+        JLabel sectionLabel = new JLabel("Section:");
+        sectionLabel.setFont(largerFont);
+        JLabel courseLabel = new JLabel("Course:");
+        courseLabel.setFont(largerFont);
+        JLabel yearLabel = new JLabel("Year:");
+        yearLabel.setFont(largerFont);
+        JLabel healthIssuesLabel = new JLabel("Health Issues:");
+        healthIssuesLabel.setFont(largerFont);
+        adnoField = new JTextField(20);
+        ageField = new JTextField(5);
+        weightField = new JTextField(5);
+        heightField = new JTextField(5);
+        maleRadioButton = new JRadioButton("Male");
+        maleRadioButton.setFont(largerFont);
+        femaleRadioButton = new JRadioButton("Female");
+        femaleRadioButton.setFont(largerFont);
+        genderGroup = new ButtonGroup();
+        genderGroup.add(maleRadioButton);
+        genderGroup.add(femaleRadioButton);
+        healthIssuesArea = new JTextArea(5, 20);
+        JScrollPane healthIssuesScrollPane = new JScrollPane(healthIssuesArea);
+        String[] departments = {"Computer Science", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering"};
+        departmentComboBox = new JComboBox<>(departments);
+        String[] sections = {"A", "B", "C"};
+        sectionComboBox = new JComboBox<>(sections);
+
+        String[] courses = { "BE", "ME"};
+        courseComboBox = new JComboBox<>(courses);
+
+        String[] yearsAll = {"First Year", "Second Year", "Third Year", "Fourth Year"};
+        String[] yearsMCA_ME = {"First Year", "Second Year"};
+        yearComboBox = new JComboBox<>(yearsAll);
+
+        courseComboBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                updateYearList();
+            }
+        });
+
+        JButton submitButton = new JButton("Submit");
+        submitButton.setFont(largerFont);
+        JButton clearButton = new JButton("Back");
+        clearButton.setFont(largerFont);
+        setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        add(titleLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        add(adnoLabel, gbc);
+        gbc.gridx = 1;
+        add(adnoField, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        add(ageLabel, gbc);
+        gbc.gridx = 1;
+        add(ageField, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        add(genderLabel, gbc);
+        gbc.gridx = 1;
+        add(maleRadioButton, gbc);
+        gbc.gridx = 2;
+        add(femaleRadioButton, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        add(weightLabel, gbc);
+        gbc.gridx = 1;
+        add(weightField, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        add(heightLabel, gbc);
+        gbc.gridx = 1;
+        add(heightField, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        add(departmentLabel, gbc);
+        gbc.gridx = 1;
+        add(departmentComboBox, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 7;
+        add(sectionLabel, gbc);
+        gbc.gridx = 1;
+        add(sectionComboBox, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 8;
+        add(courseLabel, gbc);
+        gbc.gridx = 1;
+        add(courseComboBox, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 9;
+        add(yearLabel, gbc);
+        gbc.gridx = 1;
+        add(yearComboBox, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 10;
+        add(healthIssuesLabel, gbc);
+        gbc.gridx = 1;
+        gbc.gridwidth = 2;
+        add(healthIssuesScrollPane, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 11;
+        gbc.gridwidth = 1;
+        add(submitButton, gbc);
+        gbc.gridx = 2;
+        add(clearButton, gbc);
+
+        submitButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String adno = adnoField.getText();
+                String age = ageField.getText();
+                String gender = maleRadioButton.isSelected() ? "Male" : "Female";
+                String weight = weightField.getText();
+                String height = heightField.getText();
+                String department = (String) departmentComboBox.getSelectedItem();
+                String section = (String) sectionComboBox.getSelectedItem();
+                String course = (String) courseComboBox.getSelectedItem();
+                String year = (String) yearComboBox.getSelectedItem();
+                String healthIssues = healthIssuesArea.getText();
+                if (!validateFields(adno)) {
+                    JOptionPane.showMessageDialog(null, "Invalid Roll No");
+                    //clearFields();
+                }
+                else if (section.isEmpty() || adno.isEmpty() || age.isEmpty() || gender.isEmpty() || weight.isEmpty() || height.isEmpty() || department.isEmpty() || year.isEmpty() || healthIssues.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Please fill in all the required fields.");
+                } else {
+                    JOptionPane.showMessageDialog(null, "Health Record is submitted");
+                }
+            }
+        });
+
+        clearButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+                f.setVisible(true);
+            }
+        });
+    }
+
+    private void updateYearList() {
+        String selectedCourse = (String) courseComboBox.getSelectedItem();
+
+        if ("ME".equals(selectedCourse)) {
+            yearComboBox.setModel(new DefaultComboBoxModel<>(new String[]{"First Year", "Second Year"}));
+        } else {
+            yearComboBox.setModel(new DefaultComboBoxModel<>(new String[]{"First Year", "Second Year", "Third Year", "Fourth Year"}));
+        }
+    }
+
+    private boolean validateFields(String adno) {
+        try {
+            int roll = Integer.parseInt(adno);
+            return true;
+        } catch (NumberFormatException ne) {
+            return false;
+        }
+   
+    }
+
+    private void clearFields() {
+        adnoField.setText("");
+        ageField.setText("");
+        weightField.setText("");
+        heightField.setText("");
+        genderGroup.clearSelection();
+        healthIssuesArea.setText("");
+        departmentComboBox.setSelectedIndex(0);
+        sectionComboBox.setSelectedIndex(0);
+        courseComboBox.setSelectedIndex(0);
+        updateYearList();
+    }
+}
+import java.awt.*;
+import java.awt.FlowLayout;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+
+public class StudentView {
+    JFrame f1,f;
+    StudentView(JFrame f1) {
+        this.f1=f1;
+        JFrame f = new JFrame();
+        f.setTitle("Admin PAGE");
+        //f.setLocationRelativeTo(null);
+        ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\home.jpeg");
+        ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\stu.jpeg");
+        ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\myprofile.jpeg");
+        ImageIcon i4 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\f.jpeg");
+
+        ImageIcon i7 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Screenshot 2023-12-18 152543.png");
+        int s=65;
+        int s1=57;
+        int hw=350;
+        int lw=300;
+        int s2=100;
+        int s3=90;
+        int s4=50;
+        int s5=50;
+        JButton b1=new JButton(new ImageIcon(i1.getImage().getScaledInstance(s, s1, Image.SCALE_DEFAULT)));
+        JLabel l1=new JLabel(new ImageIcon(i2.getImage().getScaledInstance(lw, hw, Image.SCALE_DEFAULT)));
+        JLabel l3=new JLabel(new ImageIcon(i7.getImage().getScaledInstance(8, 550, Image.SCALE_DEFAULT)));
+        JLabel l4=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l5=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l6=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l7=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l8=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l9=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l2=new JLabel ("MY PROFILE");
+        l2.setFont(new Font("Sherif",Font.BOLD,16));
+        JButton b2=new JButton(new ImageIcon(i3.getImage().getScaledInstance(s2, s3, Image.SCALE_DEFAULT)));
+        JButton complain= new JButton("COMPLAIN");
+        JButton fee= new JButton("PAY FEE");
+        JButton library= new JButton("LIBRARY");
+        JButton leave=new JButton("LEAVE");
+        JButton mark=new JButton("MARK");
+        JButton viewattendance= new JButton("ATTENDANCE");
+        complain.setBounds(500, 470, 200, 50);
+        leave.setBounds(500,200,200,50);
+        mark.setBounds(500,560,200,50);
+        l1.setBounds(20,70,lw,hw);
+        l2.setBounds(100,550,100,100);
+        l3.setBounds(350,70,8,550);
+        l4.setBounds(370,110,s4,s5);
+        l5.setBounds(370,200,s4,s5);
+        l6.setBounds(370,290,s4,s5);
+        l7.setBounds(370,380,s4,s5);
+        l8.setBounds(370,470,s4,s5);
+        l9.setBounds(370,560,s4,s5);
+        b1.setBounds(780,20,s,s1);
+        b2.setBounds(100,480,s2,s3);
+        leave.setBackground(Color.BLACK);
+        leave.setForeground(Color.WHITE);
+        mark.setBackground(Color.BLACK);
+        mark.setForeground(Color.WHITE);
+        complain.setBackground(Color.BLACK);
+        complain.setForeground(Color.WHITE);
+        viewattendance.setBackground(Color.BLACK);
+        viewattendance.setForeground(Color.WHITE);
+        fee.setBackground(Color.BLACK);
+        fee.setForeground(Color.WHITE);
+        library.setBackground(Color.BLACK);
+        library.setForeground(Color.WHITE);
+        mark.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+               // new ViewMarkForm(f).setVisible(true);
+                //f.dispose();
+            }
+        });
+        leave.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                 new Leave(f).setVisible(true);            }
+        });
+        fee.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new Fees(f).setVisible(true);
+                //f.dispose();
+            }
+        });
+        complain.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              new Complain(f).setVisible(true);  
+            }
+        });
+       
+        viewattendance.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              new AttendTable(f).setVisible(true);  
+            }
+        });
+       
+       
+       
+        fee.setBounds(500, 290, 200, 50);
+        f.add(fee);
+        library.setBounds(500, 380, 200, 50);
+        f.add(library);
+        library.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              new Library(f).setVisible(true);  
+            }
+        });
+        mark.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              //new ViewMarkForm(f).setVisible(true);  
+            }
+        });
+         b1.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                  f1.setVisible(true);        }
+        });
+        viewattendance.setBounds(500, 110, 200, 50);
+        f.add(viewattendance);
+         f.add(l1);
+        f.add(l2);
+        f.add(l3);
+        f.add(l4);
+        f.add(l5);
+        f.add(l6);
+        f.add(l7);
+        f.add(l8);
+        f.add(l9);
+        f.add(b1);
+        f.add(b2);
+        f.add(complain);
+        f.add(leave);
+        f.add(mark);
+        Color c=new Color(216,191,216);
+     Container contentPane = f.getContentPane();
+     contentPane.setBackground(c);
+
+
+        f.setSize(900, 700);
+        f.setLayout(null);
+        f.setVisible(true);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    void setVisible(boolean b) {
+        f.setVisible(b); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+   
+
+}
+import java.awt.*;
+import java.awt.FlowLayout;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+
+public class StudentForm {
+    JFrame f1,f;
+    StudentForm(JFrame f1) {
+        this.f1=f1;
+        JFrame f = new JFrame();
+        f.setTitle("Admin PAGE");
+        //f.setLocationRelativeTo(null);
+        ImageIcon i1 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\home.jpeg");
+        ImageIcon i2 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Desktop\\stu.jpeg");
+        ImageIcon i3 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\myprofile.jpeg");
+        ImageIcon i4 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\f.jpeg");
+
+        ImageIcon i7 = new ImageIcon("C:\\Users\\Abinayashrinithi\\Downloads\\Screenshot 2023-12-18 152543.png");
+        int s=65;
+        int s1=57;
+        int hw=350;
+        int lw=300;
+        int s2=100;
+        int s3=90;
+        int s4=50;
+        int s5=50;
+        JButton b1=new JButton(new ImageIcon(i1.getImage().getScaledInstance(s, s1, Image.SCALE_DEFAULT)));
+        JLabel l1=new JLabel(new ImageIcon(i2.getImage().getScaledInstance(lw, hw, Image.SCALE_DEFAULT)));
+        JLabel l3=new JLabel(new ImageIcon(i7.getImage().getScaledInstance(8, 550, Image.SCALE_DEFAULT)));
+        JLabel l4=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l5=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l6=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l7=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l8=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l9=new JLabel(new ImageIcon(i4.getImage().getScaledInstance(s4, s5, Image.SCALE_DEFAULT)));
+        JLabel l2=new JLabel ("MY PROFILE");
+        l2.setFont(new Font("Sherif",Font.BOLD,16));
+        JButton b2=new JButton(new ImageIcon(i3.getImage().getScaledInstance(s2, s3, Image.SCALE_DEFAULT)));
+        JButton complain= new JButton("COMPLAIN");
+        JButton fee= new JButton("PAY FEE");
+        JButton library= new JButton("LIBRARY");
+        JButton leave=new JButton("LEAVE");
+        JButton mark=new JButton("MARK");
+        JButton viewattendance= new JButton("ATTENDANCE");
+        complain.setBounds(500, 470, 200, 50);
+        leave.setBounds(500,200,200,50);
+        mark.setBounds(500,560,200,50);
+        l1.setBounds(20,70,lw,hw);
+        l2.setBounds(100,550,100,100);
+        l3.setBounds(350,70,8,550);
+        l4.setBounds(370,110,s4,s5);
+        l5.setBounds(370,200,s4,s5);
+        l6.setBounds(370,290,s4,s5);
+        l7.setBounds(370,380,s4,s5);
+        l8.setBounds(370,470,s4,s5);
+        l9.setBounds(370,560,s4,s5);
+        b1.setBounds(780,20,s,s1);
+        b2.setBounds(100,480,s2,s3);
+        leave.setBackground(Color.BLACK);
+        leave.setForeground(Color.WHITE);
+        mark.setBackground(Color.BLACK);
+        mark.setForeground(Color.WHITE);
+        complain.setBackground(Color.BLACK);
+        complain.setForeground(Color.WHITE);
+        viewattendance.setBackground(Color.BLACK);
+        viewattendance.setForeground(Color.WHITE);
+        fee.setBackground(Color.BLACK);
+        fee.setForeground(Color.WHITE);
+        library.setBackground(Color.BLACK);
+        library.setForeground(Color.WHITE);
+        mark.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                //new ViewMarkForm(f).setVisible(true);
+                //f.dispose();
+            }
+        });
+        leave.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                 new Leave(f).setVisible(true);            }
+        });
+        fee.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new Fees(f).setVisible(true);
+                //f.dispose();
+            }
+        });
+        complain.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              new Complain(f).setVisible(true);  
+            }
+        });
+       
+       
+       
+        fee.setBounds(500, 290, 200, 50);
+        f.add(fee);
+        library.setBounds(500, 380, 200, 50);
+        f.add(library);
+        library.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              new Library(f).setVisible(true);  
+            }
+        });
+        mark.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+              //new ViewMarkForm(f).setVisible(true);  
+            }
+        });
+         b1.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                f.setVisible(false);
+                  f1.setVisible(true);        }
+        });
+        viewattendance.setBounds(500, 110, 200, 50);
+        f.add(viewattendance);
+         f.add(l1);
+        f.add(l2);
+        f.add(l3);
+        f.add(l4);
+        f.add(l5);
+        f.add(l6);
+        f.add(l7);
+        f.add(l8);
+        f.add(l9);
+        f.add(b1);
+        f.add(b2);
+        f.add(complain);
+        f.add(leave);
+        f.add(mark);
+        Color c=new Color(216,191,216);
+     Container contentPane = f.getContentPane();
+     contentPane.setBackground(c);
+
+
+        f.setSize(900, 700);
+        f.setLayout(null);
+        f.setVisible(true);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    void setVisible(boolean b) {
+        f.setVisible(b); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+   
+
+   
+}
+import java.sql.Connection;
+import javax.swing.*;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
+import java.sql.PreparedStatement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JTable;
+import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class HealthView extends javax.swing.JFrame {
+    private JButton attend;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    public HealthView()
+    {  
+        JTable jTable1 = new JTable();
+        jTable1.setEnabled(false);
+        add(jTable1);
+        setVisible(true);
+        setLayout(null);
+        jTable1.setBounds(100,200,400,400);
+        setTitle("Health Record");
+        setSize(1000,1000);
+        JButton attend = new JButton("VIEW HEALTH RECORD");
+        setLayout(null);
+        attend.setBounds(100,100,150,50);
+        add(attend);
+        attend.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e)
+            {
+        try
+                {
+            String str="select * from healthrecord";
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/health", "root", "23abi@2004#");
+            PreparedStatement preparedStatement = connection.prepareStatement(str);
+            ResultSet rs= preparedStatement.executeQuery(str);
+            DefaultTableModel model = new DefaultTableModel();
+            String[] columnNames = { "Age","Admin","Gender","weight","height","Department","Section","Year","HealthIssue"};
+            model.setColumnIdentifiers(columnNames);
+             jTable1.setModel(model);
+             jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+              model.addRow(columnNames);
+              add(jTable1);
+        while(rs.next())
+        {
+            String age=rs.getString("Age");
+               String admin=rs.getString("Admin");
+               String gender=rs.getString("Gender");
+               String w=rs.getString("weight");
+               String h=rs.getString("height");
+                String d=rs.getString("Department");
+                 String s=rs.getString("Section");
+                  String y=rs.getString("Year");
+                   String hi=rs.getString("HealthIssue");
+               model.addRow(new Object[]{age,admin,gender,w,h,d,s,y,hi});
+        }
+                }
+
+                catch(Exception ae)
+                        {
+                            ae.printStackTrace();
+                        }
+            }
+        });
+    }
+    }
+
+import com.toedter.calendar.JDateChooser;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Date;
+
+public class StudentLeave extends JFrame implements ActionListener {
+
+    private final JLabel idLabel=new JLabel("ID:");
+    private final JTextField idField=new JTextField(15);
+    private final JLabel nameLabel= new JLabel("Name:");
+    private final JTextField nameField = new JTextField(15);
+    private final JLabel deptLabel=new JLabel("Department:");
+    private final JComboBox<String> dept=new JComboBox<>(new String[]{"Department 1", "Department 2", "Department 3"});
+    private final JLabel sectionLabel = new JLabel("Section:");
+    private final JComboBox<String> section= new JComboBox<>(new String[]{"A", "Section B", "Section C"});
+    private final JLabel yearLabel = new JLabel("Year:");
+    private final JComboBox<String> year= new JComboBox<>(new String[]{"First Year", "Second Year", "Third Year"});
+    private final JLabel sDateLabel = new JLabel("Start Date:");
+    private final JDateChooser sDate= new JDateChooser();
+    private final JLabel eDateLabel = new JLabel("End Date:");
+    private final JDateChooser eDate= new JDateChooser();
+    private final JLabel reasonLabel = new JLabel("Reason:");
+    private final JTextArea reason = new JTextArea(5, 20);
+    private final JButton submitButton = new JButton("Submit Leave");
+    private final JButton backButton = new JButton("Back");
+    private final JFrame f;
+
+    public StudentLeave(JFrame f) {
+        this.f=f;
+               // =
+        //super("Student Leave Application");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //setBackground(Color.CYAN);
+        setLayout(null);
+
+        Font boldFont = new Font("Serif", Font.BOLD, 20);
+
+        // Set bounds and style for each component
+        idLabel.setBounds(20, 20, 150, 25);
+        idLabel.setFont(boldFont);
+        idLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(idLabel);
+
+        idField.setBounds(180, 20, 150, 25);
+        add(idField);
+
+        nameLabel.setBounds(20, 60, 150, 25);
+        nameLabel.setFont(boldFont);
+        nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(nameLabel);
+
+        nameField.setBounds(180, 60, 150, 25);
+        add(nameField);
+
+        deptLabel.setBounds(20, 100, 150, 25);
+        deptLabel.setFont(boldFont);
+        deptLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(deptLabel);
+
+        dept.setBounds(180, 100, 150, 25);
+        add(dept);
+
+        sectionLabel.setBounds(20, 140, 150, 25);
+        sectionLabel.setFont(boldFont);
+        sectionLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sectionLabel);
+
+        section.setBounds(180, 140, 150, 25);
+        add(section);
+
+        yearLabel.setBounds(20, 180, 150, 25);
+        yearLabel.setFont(boldFont);
+        yearLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(yearLabel);
+
+        year.setBounds(180, 180, 150, 25);
+        add(year);
+
+        sDateLabel.setBounds(20, 220, 150, 25);
+        sDateLabel.setFont(boldFont);
+        sDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sDateLabel);
+
+        sDate.setBounds(180, 220, 150, 25);
+        add(sDate);
+
+        eDateLabel.setBounds(20, 260, 150, 25);
+        eDateLabel.setFont(boldFont);
+        eDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(eDateLabel);
+
+        eDate.setBounds(180, 260, 150, 25);
+        add(eDate);
+
+        reasonLabel.setBounds(20, 300, 150, 25);
+        reasonLabel.setFont(boldFont);
+        reasonLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(reasonLabel);
+
+        reason.setBounds(180, 300, 200, 100);
+        add(reason);
+
+        submitButton.setBounds(20, 420, 150, 30);
+        submitButton.setFont(boldFont);
+        submitButton.setBackground(Color.ORANGE);
+        //ubmitButton.setBackground(Color.BLACK);
+        submitButton.setForeground(Color.WHITE);
+                add(submitButton);
+
+        backButton.setBounds(300, 420, 150, 30);
+        backButton.setFont(boldFont);
+        backButton.setBackground(Color.BLACK);
+        backButton.setForeground(Color.WHITE);
+        add(backButton);
+
+        // Add action listeners
+        submitButton.addActionListener(this);
+        backButton.addActionListener(this);
+
+        // Set frame size and make it visible
+        setSize(600, 700);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == submitButton) {
+            onSubmitButtonClick();
+        } else if (e.getSource() ==backButton) {
+            onCancelButtonClick();
+        }
+    }
+
+    private void onSubmitButtonClick() {
+       
+        JOptionPane.showMessageDialog(this, "Leave request submitted successfully!");
+        clearForm();
+    }
+
+    private void onCancelButtonClick() {
+        setVisible(false);
+        f.setVisible(true);
+    }
+
+    private void clearForm() {
+        idField.setText("");
+        nameField.setText("");
+        dept.setSelectedIndex(0);
+        section.setSelectedIndex(0);
+        year.setSelectedIndex(0);
+        sDate.setDate(null);
+        eDate.setDate(null);
+        reason.setText("");
+    }
+
+    private boolean isValidDate(Date startDate, Date endDate) {
+        return !endDate.before(startDate);
+    }
+
+    private boolean isEmpty(String str) {
+        return str == null || str.trim().isEmpty();
+    }
+
+   
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+public class Leave{
+    JFrame f,f1;
+
+    Leave(JFrame f1)
+    {
+      this.f1 =f1;
+      f=new JFrame("SELECT");
+      JButton bl,bm,bo,back;
+      //f.setLocationRelativeTo(null);
+     
+      f.setSize(450,450);
+      Color c=new Color(216,191,216);
+      //f.setBackground(c);
+        Container contentPane = f.getContentPane();
+     contentPane.setBackground(c);      
+             
+                bl=new JButton("APPLY CL");
+                bm=new JButton("APPLY ML");
+                bo=new JButton("APPLY OD");
+                back=new JButton("Back");
+                bl.setBounds(150,20,200,50);
+                bm.setBounds(150,90,200,50);
+                bo.setBounds(150,160,200,50);
+                back.setBounds(100,250,80,45);
+                bl.setBackground(Color.BLACK);
+                bl.setForeground(Color.WHITE);
+                bm.setBackground(Color.BLACK);
+                bm.setForeground(Color.WHITE);
+                bo.setBackground(Color.BLACK);
+                bo.setForeground(Color.WHITE);
+                back.setBackground(Color.GRAY);
+                back.setForeground(Color.WHITE);
+
+                f.add(bl);
+                f.add(bm);
+                f.add(bo);
+                f.add(back);
+                //bl.addActionListener(new ActionListenerImpl());
+                bm.addActionListener(new ActionListener(){
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        new StudentMedical(f).setVisible(true);
+    }
+});
+                bo.addActionListener(new ActionListener(){
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        new StudentOD(f).setVisible(true);
+    }
+});
+
+
+bl.addActionListener(new ActionListener(){
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        new StudentLeave(f).setVisible(true);
+    }
+});
+back.addActionListener(new ActionListener(){
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        f.setVisible(false);
+        f1.setVisible(true);
+    }
+});
+
+               
+                f.setLayout(null);
+                f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                f.setVisible(true);
+    }
+
+    void setVisible(boolean b) {
+f.setVisible(b);
+    }
+
+   
+        //@Override
+       
+       
+   
+
+}
+import com.toedter.calendar.JDateChooser;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Date;
+
+public class StudentOD extends JFrame implements ActionListener {
+
+    private  JLabel idLabel=new JLabel("ID:");
+    private JTextField idField=new JTextField(15);
+    private  JLabel nameLabel= new JLabel("Name:");
+    private  JTextField nameField = new JTextField(15);
+    private  JLabel deptLabel=new JLabel("Department:");
+    private  JComboBox<String> dept=new JComboBox<>(new String[]{"Department 1", "Department 2", "Department 3"});
+    private  JLabel sectionLabel = new JLabel("Section:");
+    private  JComboBox<String> section= new JComboBox<>(new String[]{"A", "Section B", "Section C"});
+    private  JLabel yearLabel = new JLabel("Year:");
+    private  JComboBox<String> year= new JComboBox<>(new String[]{"First Year", "Second Year", "Third Year"});
+    private  JLabel sDateLabel = new JLabel("Start Date:");
+    private JDateChooser sDate= new JDateChooser();
+    private  JLabel eDateLabel = new JLabel("End Date:");
+    private  JDateChooser eDate= new JDateChooser();
+    private  JLabel reasonLabel = new JLabel("Reason:");
+    private  JTextArea reason = new JTextArea(5, 20);
+    private  JButton submitButton = new JButton("Submit OD");
+    private  JButton backButton = new JButton("Back");
+    private JFrame f;
+
+    public StudentOD(JFrame f) {
+        //super("Student Leave Application");
+        this.f=f;
+               // =
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //setBackground(Color.CYAN);
+        setLayout(null);
+        Color c=new Color(216,191,216);
+      //f.setBackground(c);
+        Container contentPane = getContentPane();
+     contentPane.setBackground(c);
+        Font boldFont = new Font("Serif", Font.BOLD, 20);
+
+        // Set bounds and style for each component
+        idLabel.setBounds(20, 20, 150, 25);
+        idLabel.setFont(boldFont);
+        idLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(idLabel);
+
+        idField.setBounds(180, 20, 150, 25);
+        add(idField);
+
+        nameLabel.setBounds(20, 60, 150, 25);
+        nameLabel.setFont(boldFont);
+        nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(nameLabel);
+
+        nameField.setBounds(180, 60, 150, 25);
+        add(nameField);
+
+        deptLabel.setBounds(20, 100, 150, 25);
+        deptLabel.setFont(boldFont);
+        deptLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(deptLabel);
+
+        dept.setBounds(180, 100, 150, 25);
+        add(dept);
+
+        sectionLabel.setBounds(20, 140, 150, 25);
+        sectionLabel.setFont(boldFont);
+        sectionLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sectionLabel);
+
+        section.setBounds(180, 140, 150, 25);
+        add(section);
+
+        yearLabel.setBounds(20, 180, 150, 25);
+        yearLabel.setFont(boldFont);
+        yearLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(yearLabel);
+
+        year.setBounds(180, 180, 150, 25);
+        add(year);
+
+        sDateLabel.setBounds(20, 220, 150, 25);
+        sDateLabel.setFont(boldFont);
+        sDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sDateLabel);
+
+        sDate.setBounds(180, 220, 150, 25);
+        add(sDate);
+
+        eDateLabel.setBounds(20, 260, 150, 25);
+        eDateLabel.setFont(boldFont);
+        eDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(eDateLabel);
+
+        eDate.setBounds(180, 260, 150, 25);
+        add(eDate);
+
+        reasonLabel.setBounds(20, 300, 150, 25);
+        reasonLabel.setFont(boldFont);
+        reasonLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(reasonLabel);
+
+        reason.setBounds(180, 300, 200, 100);
+        add(reason);
+
+        submitButton.setBounds(20, 420, 150, 30);
+        submitButton.setFont(boldFont);
+        submitButton.setBackground(Color.BLACK);
+        //ubmitButton.setBackground(Color.BLACK);
+        submitButton.setForeground(Color.WHITE);
+                add(submitButton);
+
+        backButton.setBounds(300, 420, 150, 30);
+        backButton.setFont(boldFont);
+        backButton.setBackground(Color.BLACK);
+        backButton.setForeground(Color.WHITE);
+        add(backButton);
+
+        // Add action listeners
+        submitButton.addActionListener(this);
+        backButton.addActionListener(this);
+
+        // Set frame size and make it visible
+        setSize(600, 700);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == submitButton) {
+            onSubmitButtonClick();
+        } else if (e.getSource() ==backButton) {
+            onCancelButtonClick();
+        }
+    }
+
+    private void onSubmitButtonClick() {
+       
+        JOptionPane.showMessageDialog(this, "Leave request submitted successfully!");
+        clearForm();
+    }
+
+    private void onCancelButtonClick() {
+        setVisible(false);
+        f.setVisible(true);
+    }
+
+    private void clearForm() {
+        idField.setText("");
+        nameField.setText("");
+        dept.setSelectedIndex(0);
+        section.setSelectedIndex(0);
+        year.setSelectedIndex(0);
+        sDate.setDate(null);
+        eDate.setDate(null);
+        reason.setText("");
+    }
+
+    private boolean isValidDate(Date startDate, Date endDate) {
+        return !endDate.before(startDate);
+    }
+
+    private boolean isEmpty(String str) {
+        return str == null || str.trim().isEmpty();
+    }
+
+   
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+public class AdminFac extends JFrame
+{
+
+    private final JFrame f;
+    public AdminFac(JFrame f)
+    {
+        this.f= f;
+        JTable jTable1 = new JTable();
+        jTable1.setEnabled(false);
+        add(jTable1);
+        setVisible(true);
+        setLayout(null);
+        jTable1.setBounds(100,300,900,400);
+        setTitle("FACULTY VIEW PAGE");
+        setSize(1000,1000);
+        JLabel name = new JLabel("Admin no:");
+        name.setBounds(100,50,150,30);
+        add(name);
+        JTextField ff = new JTextField();
+        ff.setBounds(200,50,150,30);
+        add(ff);
+        JButton attend = new JButton("VIEW DETAILS");
+        setLayout(null);
+        attend.setBounds(100,150,150,30);
+        add(attend);
+
+       // setSize(800,850);
+      /*  JLabel a = new JLabel("Enter the Admin No:");
+        a.setBounds(200,50,150,50);
+        JTextField ad = new JTextField();
+        ad.setBounds(350,50,150,50);
+        add(a);
+        add(ad);
+        setVisible(true);
+         JTable jTable1 = new JTable();
+        //jTable1.setEnabled(false);
+        add(jTable1);
+        jTable1.setBounds(200,300,400,400);
+        setLayout(null);
+        JButton view = new JButton("Click");
+        add(view);
+        view.setBounds(150,100,150,50);*/
+        attend.addActionListener(new ActionListener()
+        {
+            public void actionPerformed(ActionEvent e)
+            {
+             try {
+            String str = "SELECT * FROM facultyinfo";
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/facultyrecord", "root", "23abi@2004#");
+                     {
+
+            try (PreparedStatement pst = connection.prepareStatement(str)) {
+                //pst.setString(1, adminNo);
+               // pst.setString(1, form1.getTextField1Value());
+
+                try (ResultSet r = pst.executeQuery()) {
+                    DefaultTableModel model = new DefaultTableModel();
+                    String[] columnNames = {"Name", "Facultyadmin", "Password", "Position","DOB","Mailid","YearofExperience","Degree","Salary"};
+                    model.setColumnIdentifiers(columnNames);
+                    jTable1.setModel(model);
+                    jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+
+                    while (r.next()) {
+                        String name = r.getString("Name");
+                        String admin = r.getString("Facultyadmin");
+                        String pass = r.getString("Password");
+                        String posi = r.getString("Position");
+                        String dob = r.getString("DOB");
+                          String mail = r.getString("Mailid");
+                            String year= r.getString("YearofExperience");
+                            String deg = r.getString("Degree"); 
+                           String dept= r.getString("Salary");
+                        
+                        model.addRow(new Object[]{name,admin,pass,posi,dob,mail,year,deg,dept});
+                    }
+            }
+        } catch (Exception ae) {
+            ae.printStackTrace();
+        }
+    }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (SQLException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        }
+}
+        });
+   
+   
+    }
+}
+import static java.awt.Color.blue;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class Faculty {
+    public Faculty() {
+        JFrame f = new JFrame();
+        JPanel p = new JPanel();
+        f.setTitle("FACULTY PAGE");
+        p.setLayout(null);
+       ImageIcon icon = new ImageIcon("C:\\Users\\Abinayashrinithi\\Pictures\\Screenshots\\Screenshot 2023-12-16 013433.png");
+      JLabel imageLabel = new JLabel(icon);
+        p.add(imageLabel);
+        f.add(p);
+        p.setSize(2000,2000);
+        imageLabel.setBounds(500,50,500,250);
+        f.add(p);
+         
+        ImageIcon i= new ImageIcon("C:\\Users\\Abinayashrinithi\\Pictures\\Screenshots\\Screenshot 2023-12-16 013916.png");
+        JLabel image = new JLabel(i);
+        p.add(image);
+        image.setBounds(100,400,600,250);
+        JButton attendance = new JButton("UPDATE ATTENDANCE");
+        attendance.setBounds(500, 250, 200, 50);
+        attendance.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Attendance attendanceForm = new Attendance(f);
+                attendanceForm.setVisible(true);
+            }
+        });
+       p.add(attendance);
+
+        JButton disciplinaryAction = new JButton("UPDATE DISCIPLINARY ACTION");
+        disciplinaryAction.setBounds(700,550 , 200, 50);
+       p.add(disciplinaryAction);
+        disciplinaryAction.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                DisplinaryAction ds = new DisplinaryAction();
+                ds.setVisible(true);
+            }
+        });
+
+        JButton updateMarks = new JButton("UPDATE MARKS");
+        updateMarks.setBounds(500, 500, 200, 50);
+       // imageLabel.add(updateMarks);
+
+        JButton health = new JButton("HEALTH RECORD");
+        health.setBounds(500, 600, 200, 50);
+      //  imageLabel.add(health);
+        health.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                HealthRecord h = new HealthRecord(f);
+                h.setVisible(true);
+            }
+        });
+
+        f.setSize(800, 600);
+        f.setLayout(null);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+
+    
+}
+import java.sql.Connection;
+import javax.swing.*;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
+import java.sql.PreparedStatement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JTable;
+import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class ActionView extends javax.swing.JFrame {
+    private JButton attend;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    public ActionView()
+    {  
+        JTable jTable1 = new JTable();
+        jTable1.setEnabled(false);
+        add(jTable1);
+        setVisible(true);
+        setLayout(null);
+        jTable1.setBounds(100,200,400,400);
+        setTitle("DISCIPLINARY ACTION");
+        setSize(1000,1000);
+        JButton attend = new JButton("VIEW DISCIPLINARY ACTION");
+        setLayout(null);
+        attend.setBounds(100,100,150,100);
+        add(attend);
+        attend.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e)
+            {
+        try
+                {
+            String str="select * from action";
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/disciplinaryaction", "root", "23abi@2004#");
+            PreparedStatement preparedStatement = connection.prepareStatement(str);
+            ResultSet rs= preparedStatement.executeQuery(str);
+            DefaultTableModel model = new DefaultTableModel();
+            String[] columnNames = { "Name","DisciplinaryAction","Fineamount"};
+            model.setColumnIdentifiers(columnNames);
+             jTable1.setModel(model);
+             jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+              model.addRow(columnNames);
+              add(jTable1);
+        while(rs.next())
+        {
+            String name=rs.getString("Name");
+               String action=rs.getString("DisciplinaryAction");
+               String fine=rs.getString("Fineamount");
+               model.addRow(new Object[]{name,action,fine});
+        }
+                }
+
+                catch(Exception ae)
+                        {
+                            ae.printStackTrace();
+                        }
+            }
+        });
+    }
+    public static void main(String args[]) {
+        HealthView a = new HealthView();
+        a.setVisible(true);
+            }
+
+}                  
+   import com.toedter.calendar.JDateChooser;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Date;
+
+public class StudentMedical extends JFrame implements ActionListener {
+
+    private final JLabel idLabel=new JLabel("ID:");
+    private final JTextField idField=new JTextField(15);
+    private final JLabel nameLabel= new JLabel("Name:");
+    private final JTextField nameField = new JTextField(15);
+    private final JLabel deptLabel=new JLabel("Department:");
+    private final JComboBox<String> dept=new JComboBox<>(new String[]{"Department 1", "Department 2", "Department 3"});
+    private final JLabel sectionLabel = new JLabel("Section:");
+    private final JComboBox<String> section= new JComboBox<>(new String[]{"A", "Section B", "Section C"});
+    private final JLabel yearLabel = new JLabel("Year:");
+    private final JComboBox<String> year= new JComboBox<>(new String[]{"First Year", "Second Year", "Third Year"});
+    private final JLabel sDateLabel = new JLabel("Start Date:");
+    private final JDateChooser sDate= new JDateChooser();
+    private final JLabel eDateLabel = new JLabel("End Date:");
+    private final JDateChooser eDate= new JDateChooser();
+    private final JLabel reasonLabel = new JLabel("Reason:");
+    private final JTextArea reason = new JTextArea(5, 20);
+    private final JButton submitButton = new JButton("Submit ML");
+    private final JButton backButton = new JButton("Back");
+    private JFrame f;
+
+    public StudentMedical(JFrame f) {
+        //super("Student Leave Application");
+        this.f=f;
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //setBackground(Color.CYAN);
+        setLayout(null);
+        Color c=new Color(216,191,216);
+      //f.setBackground(c);
+        Container contentPane = getContentPane();
+     contentPane.setBackground(c);
+        Font boldFont = new Font("Serif", Font.BOLD, 20);
+
+        // Set bounds and style for each component
+        idLabel.setBounds(20, 20, 150, 25);
+        idLabel.setFont(boldFont);
+        idLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(idLabel);
+
+        idField.setBounds(180, 20, 150, 25);
+        add(idField);
+
+        nameLabel.setBounds(20, 60, 150, 25);
+        nameLabel.setFont(boldFont);
+        nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(nameLabel);
+
+        nameField.setBounds(180, 60, 150, 25);
+        add(nameField);
+
+        deptLabel.setBounds(20, 100, 150, 25);
+        deptLabel.setFont(boldFont);
+        deptLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(deptLabel);
+
+        dept.setBounds(180, 100, 150, 25);
+        add(dept);
+
+        sectionLabel.setBounds(20, 140, 150, 25);
+        sectionLabel.setFont(boldFont);
+        sectionLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sectionLabel);
+
+        section.setBounds(180, 140, 150, 25);
+        add(section);
+
+        yearLabel.setBounds(20, 180, 150, 25);
+        yearLabel.setFont(boldFont);
+        yearLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(yearLabel);
+
+        year.setBounds(180, 180, 150, 25);
+        add(year);
+
+        sDateLabel.setBounds(20, 220, 150, 25);
+        sDateLabel.setFont(boldFont);
+        sDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(sDateLabel);
+
+        sDate.setBounds(180, 220, 150, 25);
+        add(sDate);
+
+        eDateLabel.setBounds(20, 260, 150, 25);
+        eDateLabel.setFont(boldFont);
+        eDateLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(eDateLabel);
+
+        eDate.setBounds(180, 260, 150, 25);
+        add(eDate);
+
+        reasonLabel.setBounds(20, 300, 150, 25);
+        reasonLabel.setFont(boldFont);
+        reasonLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(reasonLabel);
+
+        reason.setBounds(180, 300, 200, 100);
+        add(reason);
+
+        submitButton.setBounds(20, 420, 150, 30);
+        submitButton.setFont(boldFont);
+        submitButton.setBackground(Color.BLACK);
+        submitButton.setForeground(Color.WHITE);
+                add(submitButton);
+
+        backButton.setBounds(300, 420, 150, 30);
+        backButton.setFont(boldFont);
+        backButton.setBackground(Color.BLACK);
+        backButton.setForeground(Color.WHITE);
+        add(backButton);
+
+        // Add action listeners
+        submitButton.addActionListener(this);
+        backButton.addActionListener(this);
+
+        // Set frame size and make it visible
+        setSize(600, 700);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == submitButton) {
+            onSubmitButtonClick();
+        } else if (e.getSource() ==backButton) {
+            onCancelButtonClick();
+        }
+    }
+
+    private void onSubmitButtonClick() {
+       
+        JOptionPane.showMessageDialog(this, "Leave request submitted successfully!");
+        clearForm();
+    }
+
+    private void onCancelButtonClick() {
+        setVisible(false);
+        f.setVisible(true);
+    }
+
+    private void clearForm() {
+        idField.setText("");
+        nameField.setText("");
+        dept.setSelectedIndex(0);
+        section.setSelectedIndex(0);
+        year.setSelectedIndex(0);
+        sDate.setDate(null);
+        eDate.setDate(null);
+        reason.setText("");
+    }
+
+    private boolean isValidDate(Date startDate, Date endDate) {
+        return !endDate.before(startDate);
+    }
+
+    private boolean isEmpty(String str) {
+        return str == null || str.trim().isEmpty();
+    }
+
+   
+}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+
+
+/**
+ *
+ * @author priya
+ */
+class Attendance extends JFrame {
+
+    private JLabel studentNameLabel, dateLabel, subjectLabel, semLabel;
+    private JTextField studentNameField, dateField;
+    private JComboBox<String> subjectComboBox, semComboBox;
+    private JRadioButton presentRadioButton, absentRadioButton;
+    private JButton submitButton, clearButton;
+
+    private Map<String, String[]> subjectMap; // Mapping between semesters and subjects
+    private final JFrame f;
+
+    public Attendance(JFrame f) {
+        this.f=f;
+             //   =
+             Color c=new Color(176,196,220);
+            // setBackground(c);
+        setTitle("Attendance Form");
+        setSize(500, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        initializeSubjectMap();
+        JPanel mainPanel = new JPanel();
+        mainPanel.setBackground(c);
+        mainPanel.setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        studentNameLabel = new JLabel("Student Name:");
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        mainPanel.add(studentNameLabel, gbc);
+
+        studentNameField = new JTextField(20);
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        mainPanel.add(studentNameField, gbc);
+
+        // Add date label and field
+        dateLabel = new JLabel("Date:");
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        mainPanel.add(dateLabel, gbc);
+
+        dateField = new JTextField(20);
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        mainPanel.add(dateField, gbc);
+        semLabel = new JLabel("Semester:");
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        mainPanel.add(semLabel, gbc);
+
+        String[] semesters = {"Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6"};
+        semComboBox = new JComboBox<>(semesters);
+        semComboBox.addItemListener((ItemEvent e) -> {
+            updateSubjects();
+        });
+        gbc.gridx = 1;
+        gbc.gridy = 2;
+        mainPanel.add(semComboBox, gbc);
+
+        // Add subject label and combo box
+        subjectLabel = new JLabel("Subject:");
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        mainPanel.add(subjectLabel, gbc);
+
+        String[] initialSubjects = getSubjectsForSemester((String) semComboBox.getSelectedItem());
+        subjectComboBox = new JComboBox<>(initialSubjects);
+        gbc.gridx = 1;
+        gbc.gridy = 3;
+        mainPanel.add(subjectComboBox, gbc);
+
+        // Add attendance radio buttons
+        presentRadioButton = new JRadioButton("Present");
+        absentRadioButton = new JRadioButton("Absent");
+
+        ButtonGroup attendanceGroup = new ButtonGroup();
+        attendanceGroup.add(presentRadioButton);
+        attendanceGroup.add(absentRadioButton);
+
+        JPanel radioPanel = new JPanel(new FlowLayout());
+        radioPanel.add(presentRadioButton);
+        radioPanel.add(absentRadioButton);
+
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        gbc.gridwidth = 2;
+        mainPanel.add(radioPanel, gbc);
+        JPanel actionPanel = new JPanel();
+        actionPanel.setLayout(new FlowLayout());
+
+        submitButton = new JButton("Submit");
+        actionPanel.add(submitButton);
+
+        clearButton = new JButton("Back");
+        actionPanel.add(clearButton);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gbc.gridwidth = 2;
+        mainPanel.add(actionPanel, gbc);
+        add(mainPanel, BorderLayout.CENTER);
+        submitButton.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String studentName = studentNameField.getText();
+        String date = dateField.getText();
+        String sem = (String) semComboBox.getSelectedItem();
+        String subject = (String) subjectComboBox.getSelectedItem();
+        boolean isPresent = presentRadioButton.isSelected();
+        boolean isStudentNameEmpty = studentName.isEmpty();
+boolean isDateEmpty = date.isEmpty();
+
+if (isStudentNameEmpty || isDateEmpty || sem.isEmpty()|| subject.isEmpty() )
+    JOptionPane.showMessageDialog(null, "Please fill in all fields.");
+    else if (!isPresent && !absentRadioButton.isSelected()) {
+    JOptionPane.showMessageDialog(null, "Please select either Present or Absent.");
+}
+else {
+    // saveToDatabase(studentName, date, sem, subject, isPresent);
+    JOptionPane.showMessageDialog(null, "Attendance recorded successfully.");
+    clearFormFields();
+}
+    }
+    });
+        clearButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+                f.setVisible(true);
+            }
+        });
+    }
+
+    private void initializeSubjectMap() {
+        subjectMap = new HashMap<>();
+        subjectMap.put("Semester 1", new String[]{"Math", "Science", "English"});
+        subjectMap.put("Semester 2", new String[]{"History", "Computer Science", "Physics"});
+        subjectMap.put("Semester 3", new String[]{"Chemistry", "Biology", "Geography"});
+        subjectMap.put("Semester 4",new String[]{"DBMS","DSA","Maths IV","Microprocessor"});
+        subjectMap.put("Semester 5",new String[]{"Operating System","Compiler Design","Network and Security",});
+        subjectMap.put("Semester 6",new String[]{"Computing","Data Science","Analysis and Design"});
+        subjectMap.put("Semester 7",new String[]{"IOT and Cloud","Computational Intelligence"});
+        subjectMap.put("Semester 8",new String[]{"Software Quality and testing","data Ethice"});
+    }
+
+    private void updateSubjects() {
+        String selectedSemester = (String) semComboBox.getSelectedItem();
+        String[] subjects = getSubjectsForSemester(selectedSemester);
+        subjectComboBox.setModel(new DefaultComboBoxModel<>(subjects));
+    }
+
+    private String[] getSubjectsForSemester(String semester) {
+        // Get the subjects for the selected semester from the map
+        return subjectMap.get(semester);
+    }
+    private void clearFormFields() {
+    studentNameField.setText("");
+    dateField.setText("");
+    semComboBox.setSelectedIndex(0);
+    subjectComboBox.setSelectedIndex(0);
+    presentRadioButton.setSelected(false);
+    absentRadioButton.setSelected(false);
+}
+}
+import java.sql.Connection;
+import javax.swing.*;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
+import java.sql.PreparedStatement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JTable;
+import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class AttendTable extends javax.swing.JFrame {
+    private JButton attend;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    public AttendTable(JFrame f)
+    {  
+        JTable jTable1 = new JTable();
+        jTable1.setEnabled(false);
+        add(jTable1);
+        setVisible(true);
+        setLayout(null);
+        jTable1.setBounds(100,300,400,400);
+        setTitle("ATTENDANCE");
+        setSize(1000,1000);
+        JLabel name = new JLabel("Admin no:");
+        name.setBounds(100,50,150,30);
+        add(name);
+        JTextField ff = new JTextField();
+        ff.setBounds(200,50,150,30);
+        add(ff);
+        JButton attend = new JButton("VIEW ATTENDANCE");
+        setLayout(null);
+        attend.setBounds(100,150,150,30);
+        add(attend);
+        attend.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        try {
+            StudentLogin form1 = new StudentLogin(f);
+                String textFromForm1 = form1.getTextField1Value();
+            String str = "SELECT * FROM record WHERE `Admin No` = ?";
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/attendancer", "root", "23abi@2004#");
+          //  preparedStatement.setString(1, form1.getTextField1Value());
+          //  if(form1.getTextField1Value())
+            {
+
+            try (PreparedStatement pst = connection.prepareStatement(str)) {
+                //pst.setString(1, adminNo);
+                pst.setString(1, form1.getTextField1Value());
+
+                try (ResultSet r = pst.executeQuery()) {
+                    DefaultTableModel model = new DefaultTableModel();
+                    String[] columnNames = {"Name", "Admin No", "Subject", "Semester", "Status"};
+                    model.setColumnIdentifiers(columnNames);
+                    jTable1.setModel(model);
+                    jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+
+                    while (r.next()) {
+                        String name = r.getString("Name");
+                        String admin = r.getString("Admin NO");
+                        String subject = r.getString("Subject");
+                        String sem = r.getString("Semester");
+                        String status = r.getString("Status");
+                        model.addRow(new Object[]{name, admin, subject, sem, status});
+                    }
+            }
+        } catch (Exception ae) {
+            ae.printStackTrace();
+        }
+    }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (SQLException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        }
+}
+        });
+
+    }
+    
+}                  
+   import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+public class AdminStu extends JFrame
+{
+
+    private final JFrame f;
+    public AdminStu(JFrame f)
+    {
+        this.f= f;
+        JTable jTable1 = new JTable();
+        jTable1.setEnabled(false);
+        add(jTable1);
+        setVisible(true);
+        setLayout(null);
+        jTable1.setBounds(100,300,900,400);
+        setTitle("STUDENT VIEW PAGE");
+        setSize(1000,1000);
+        JLabel name = new JLabel("Admin no:");
+        name.setBounds(100,50,150,30);
+        add(name);
+        JTextField ff = new JTextField();
+        ff.setBounds(200,50,150,30);
+        add(ff);
+        JButton attend = new JButton("VIEW DETAILS");
+        setLayout(null);
+        attend.setBounds(100,150,150,30);
+        add(attend);
+
+       // setSize(800,850);
+      /*  JLabel a = new JLabel("Enter the Admin No:");
+        a.setBounds(200,50,150,50);
+        JTextField ad = new JTextField();
+        ad.setBounds(350,50,150,50);
+        add(a);
+        add(ad);
+        setVisible(true);
+         JTable jTable1 = new JTable();
+        //jTable1.setEnabled(false);
+        add(jTable1);
+        jTable1.setBounds(200,300,400,400);
+        setLayout(null);
+        JButton view = new JButton("Click");
+        add(view);
+        view.setBounds(150,100,150,50);*/
+        attend.addActionListener(new ActionListener()
+        {
+            public void actionPerformed(ActionEvent e)
+            {
+             try {
+            String str = "SELECT * FROM personalinfo";
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentrecord", "root", "23abi@2004#");
+                     {
+
+            try (PreparedStatement pst = connection.prepareStatement(str)) {
+                //pst.setString(1, adminNo);
+               // pst.setString(1, form1.getTextField1Value());
+
+                try (ResultSet r = pst.executeQuery()) {
+                    DefaultTableModel model = new DefaultTableModel();
+                    String[] columnNames = {"ADMIN", "NAME", "GENDER", "DOB", "MAIL ID","PASSWORD","AGE","SECTION","YEAR","DEPARTMENT","MOTHERNAME","FATHERNAME","FATHEROCCUPATION","FATHERPHONENUMBER"};
+                    model.setColumnIdentifiers(columnNames);
+                    jTable1.setModel(model);
+                    jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+
+                    while (r.next()) {
+                        String admin = r.getString("ADMIN");
+                        String name = r.getString("NAME");
+                        String gender = r.getString("GENDER");
+                        String DOB = r.getString("DOB");
+                        String mail = r.getString("MAIL ID");
+                         String pass = r.getString("PASSWORD");
+                          String age = r.getString("AGE");
+                           String sec = r.getString("SECTION"); 
+                            String year= r.getString("YEAR");
+                           String dept= r.getString("DEPARTMENT");
+                           String mot= r.getString("MOTHERNAME");
+                           String fat= r.getString("FATHERNAME");
+                           String occ= r.getString("FATHEROCCUPATION");
+                           String no= r.getString("FATHERPHONENUMBER");
+                        model.addRow(new Object[]{admin,name,gender,DOB,mail,pass,age,sec,year,dept,mot,fat,occ,no});
+                    }
+            }
+        } catch (Exception ae) {
+            ae.printStackTrace();
+        }
+    }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (SQLException ex) {
+            Logger.getLogger(AttendTable.class.getName()).log(Level.SEVERE, null, ex);
+        }
+}
+        });
+   
+   
+    }
+}
+
+import javax.swing.*;
+import java.awt.event.*;
+
+public class Extracurricular extends JFrame implements ActionListener {
+
+    /**
+     * @param args the command line arguments
+     */
+    private JTextField txtStudentName, txtAdmissionNumber, txtFeesPaid;
+    private JComboBox<String>  cmbDepartment, cmbSection, cmbClub, cmbYear,cmbLifetimeYear;
+    private JLabel lblStudentName, lblAdmissionNumber, lblYear, lblDepartment, lblSection, lblClub, lblFees, lblLifetimeYear;
+    private JButton btnSave;
+
+    // Constructor
+    public Extracurricular(JFrame f) {
+        setTitle("Extracurricular Activity Form");
+        setSize(400, 350);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(null);
+
+        // Labels
+        lblStudentName = new JLabel("Student Name:");
+        lblStudentName.setBounds(30, 20, 100, 25);
+        add(lblStudentName);
+
+        lblAdmissionNumber = new JLabel("Admission Number:");
+        lblAdmissionNumber.setBounds(30, 50, 120, 25);
+        add(lblAdmissionNumber);
+
+        lblYear = new JLabel("Year:");
+        lblYear.setBounds(30, 80, 100, 25);
+        add(lblYear);
+
+        lblDepartment = new JLabel("Department:");
+        lblDepartment.setBounds(30, 110, 100, 25);
+        add(lblDepartment);
+
+        lblSection = new JLabel("Section:");
+        lblSection.setBounds(30, 140, 100, 25);
+        add(lblSection);
+
+        lblClub = new JLabel("Club:");
+        lblClub.setBounds(30, 170, 100, 25);
+        add(lblClub);
+
+        lblFees = new JLabel("Fees:");
+        lblFees.setBounds(30, 200, 100, 25);
+        add(lblFees);
+
+        lblLifetimeYear = new JLabel("Lifetime Year:");
+        lblLifetimeYear.setBounds(30, 230, 100, 25);
+        add(lblLifetimeYear);
+
+        // Combo boxes String[] studentNames = {"Priya", "Student B", "Student C"}; // Replace with actual student names
+        txtStudentName = new JTextField();
+        txtStudentName.setBounds(150, 20, 200, 25);
+        add(txtStudentName);
+
+        String[] departments = {"computer science", "Information Technology", "civil"}; // Replace with actual departments
+        cmbDepartment = new JComboBox<>(departments);
+        cmbDepartment.setBounds(150, 110, 200, 25);
+        add(cmbDepartment);
+
+        String[] sections = {"Section A", "Section B", "Section C"}; // Replace with actual sections
+        cmbSection = new JComboBox<>(sections);
+        cmbSection.setBounds(150, 140, 200, 25);
+        add(cmbSection);
+
+        String[] clubs = {"Fine Arts", "Microsoft Campus", "Google Students",}; // Replace with actual clubs
+        cmbClub = new JComboBox<>(clubs);
+        cmbClub.setBounds(150, 170, 200, 25);
+        add(cmbClub);
+
+        String[] years = {"First", "Second", "Third", "Fourth"}; // Years in combo box
+        cmbYear = new JComboBox<>(years);
+        cmbYear.setBounds(150, 80, 200, 25);
+        add(cmbYear);
+
+        // Text fields
+        txtAdmissionNumber = new JTextField();
+        txtAdmissionNumber.setBounds(150, 50, 200, 25);
+        add(txtAdmissionNumber);
+
+        txtFeesPaid = new JTextField();
+        txtFeesPaid.setBounds(150, 200, 200, 25);
+        add(txtFeesPaid);
+         
+        String[] LifetimeYear={"One","Two","Three"};
+        cmbLifetimeYear = new JComboBox<>(LifetimeYear);
+        cmbLifetimeYear.setBounds(150, 230, 200, 25);
+        add(cmbLifetimeYear);
+
+        // Save button
+        btnSave = new JButton("Save");
+        btnSave.setBounds(150, 270, 80, 30);
+        btnSave.addActionListener(this);
+        add(btnSave);
+
+        setVisible(true);
+    }
+
+    // Action listener for the Save button
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == btnSave) {
+            // Retrieve values from fields and combo boxes
+            String studentName = txtStudentName.getText();
+            String admissionNumber = txtAdmissionNumber.getText();
+            String year = cmbYear.getSelectedItem().toString();
+            String department = cmbDepartment.getSelectedItem().toString();
+            String section = cmbSection.getSelectedItem().toString();
+            String club = cmbClub.getSelectedItem().toString();
+            String feesPaid = txtFeesPaid.getText();
+            String lifetimeYear = cmbLifetimeYear.getSelectedItem().toString();
+
+            // Display the captured data
+            System.out.println("Student Name: " + studentName);
+            System.out.println("Admission Number: " + admissionNumber);
+            System.out.println("Year: " + year);
+            System.out.println("Department: " + department);
+            System.out.println("Section: " + section);
+            System.out.println("Club: " + club);
+            System.out.println("Fees: " + feesPaid);
+            System.out.println("Lifetime Year: " + lifetimeYear);
+            if(studentName.equals("")||admissionNumber.equals("")||year.equals("")||department.equals("")||section.equals("")||
+                    club.equals("")||feesPaid.equals("")||lifetimeYear.equals(""))
+                    {
+                        JOptionPane.showMessageDialog(null, "Fill the student details");
+                    }
+                    else
+                    {
+                        JOptionPane.showMessageDialog(null, "Details Saved");
+                    }
